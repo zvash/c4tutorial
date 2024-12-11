@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>نشانه‌گذاری: رنگ، شکل، آیکون و راهنما | راهنمای به‌کارگیری C4 Model</title>
+    <link rel="stylesheet" href="assets/css/site.css">
+    <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+</head>
+
+<body data-page="notation">
+    <header class="topbar">
+        <button class="menu-toggle" type="button" aria-label="فهرست درس‌ها">☰</button>
+        <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt=""><span>آموزش عملی مدل
+                <bdi>C4</bdi></span></a>
+        <span class="brand-sub">طراحی سامانه مدیریت عملکرد و بهره‌گیری از <bdi>Structurizr DSL</bdi></span>
+    </header>
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <h4>مقدمه</h4>
+            <ol>
+                <li><a href="index.html"><span class="num">۰</span>شروع</a></li>
+                <li><a href="c4-basics.html"><span class="num">۱</span>مدل C4 چیست؟</a></li>
+                <li><a href="case-study.html"><span class="num">۲</span>مطالعه‌ی موردی</a></li>
+                <li><a href="structurizr.html"><span class="num">۳</span>آشنایی با Structurizr DSL</a></li>
+            </ol>
+            <h4>نمودارها</h4>
+            <ol>
+                <li><a href="landscape.html"><span class="num">۴</span>چشم‌انداز سیستم‌ها</a></li>
+                <li><a href="context.html"><span class="num">۵</span>System Context</a></li>
+                <li><a href="container.html"><span class="num">۶</span>کانتینر</a></li>
+                <li><a href="component.html"><span class="num">۷</span>کامپوننت</a></li>
+                <li><a href="code.html"><span class="num">۸</span>کد</a></li>
+                <li><a href="dynamic.html"><span class="num">۹</span>Dynamic</a></li>
+                <li><a href="deployment.html"><span class="num">۱۰</span>استقرار</a></li>
+            </ol>
+            <h4>ابزار و روش</h4>
+            <ol>
+                <li><a href="notation.html" class="active"><span class="num">۱۱</span>رنگ، شکل و راهنما</a></li>
+                <li><a href="organizing.html"><span class="num">۱۲</span>سازمان‌دهی و ایمپورت DSL</a></li>
+                <li><a href="adr.html"><span class="num">۱۳</span>تصمیم‌های معماری (ADR)</a></li>
+            </ol>
+            <h4>جمع‌بندی</h4>
+            <ol>
+                <li><a href="explorer.html"><span class="num">۱۴</span>نقشه‌ی کامل معماری</a></li>
+                <li><a href="checklist.html"><span class="num">۱۵</span>چک‌لیست و واژه‌نامه</a></li>
+                <li><a href="source.html"><span class="num">۱۶</span>فایل‌های workspace</a></li>
+            </ol>
+        </aside>
+        <main class="content">
+            <p class="kicker">ابزار و روش · درس ۱۱</p>
+            <h1>نشانه‌گذاری: رنگ، شکل، آیکون و راهنما</h1>
+            <nav class="toc">
+                <h4>در این درس</h4>
+                <ol>
+                    <li><a href="#s1">توصیه‌های نشانه‌گذاری مدل C4</a></li>
+                    <li><a href="#s2">رنگ‌ها و شکل‌های این دوره</a></li>
+                    <li><a href="#s3">تعریف سبک‌ها با برچسب</a></li>
+                    <li><a href="#s4">آیکون‌ها</a></li>
+                    <li><a href="#s5">راهنمای نمودار</a></li>
+                </ol>
+            </nav>
+            <article class="lesson">
+                <p>مدل <bdi>C4</bdi> هیچ شکل یا رنگ خاصی را اجباری نمی‌کند. جعبه‌های آبی و خاکستری که در بسیاری از
+                    نمونه‌ها دیده می‌شوند فقط یک مثال‌اند. آنچه اهمیت دارد این است که هر نمودار بدون توضیح شفاهی قابل
+                    فهم باشد. در این درس توصیه‌های نشانه‌گذاری مدل <bdi>C4</bdi> را مرور می‌کنیم و می‌بینیم رنگ‌ها،
+                    شکل‌ها و آیکون‌های این دوره چگونه تعریف شده‌اند.</p>
+
+                <h2 id="s1">توصیه‌های نشانه‌گذاری مدل C4</h2>
+                <p>توصیه‌های مدل <bdi>C4</bdi> در سه دسته قرار می‌گیرند. در سطح نمودار، هر نمودار باید عنوانی داشته باشد
+                    که نوع و دامنه‌ی آن را مشخص کند و یک <strong>راهنما</strong> (Key یا Legend) داشته باشد که معنای
+                    شکل‌ها، رنگ‌ها، نوع حاشیه‌ها، نوع خط‌ها و سر فلش‌ها را توضیح دهد. همچنین همه‌ی حروف اختصاری باید
+                    برای همه‌ی مخاطبان قابل فهم باشند یا در راهنما توضیح داده شوند.</p>
+                <p>در سطح المان، نوع هر المان (شخص، سیستم نرم‌افزاری، کانتینر یا کامپوننت) باید مشخص باشد. هر المان باید
+                    توضیح کوتاهی داشته باشد که مسئولیت‌های اصلی آن را نشان دهد و فناوری هر کانتینر و کامپوننت هم باید
+                    نوشته شود. Structurizr نوع و فناوری را به صورت خودکار در کروشه زیر نام المان می‌نویسد، مثلاً
+                    <bdi>[Container: MySQL 8]</bdi>.
+                </p>
+                <p>در سطح ارتباط، هر خط باید یک ارتباط یک‌طرفه را نشان دهد. هر خط باید برچسبی داشته باشد که با جهت و هدف
+                    ارتباط سازگار باشد و برچسب‌ها باید تا حد ممکن مشخص باشند. برای ارتباط‌های میان کانتینرها هم بهتر است
+                    فناوری یا پروتکل ارتباط نوشته شود.</p>
+                <p>در مورد رنگ و شکل، مدل <bdi>C4</bdi> دو توصیه‌ی دیگر هم دارد. رنگ‌ها باید در یک نمودار و در میان
+                    همه‌ی نمودارها یکسان به کار روند و نمودار باید در چاپ سیاه‌وسفید و برای افراد دارای کوررنگی هم قابل
+                    فهم باشد. به همین دلیل در این دوره فقط به رنگ تکیه نکرده‌ایم و نوع هر المان را با شکل، آیکون و متن
+                    داخل کروشه هم نشان داده‌ایم.</p>
+
+                <h2 id="s2">رنگ‌ها و شکل‌های این دوره</h2>
+                <p>جدول زیر نشانه‌هایی را که در همه‌ی نمودارهای این دوره به کار رفته‌اند خلاصه می‌کند. همین اطلاعات در
+                    راهنمای هر نمودار هم وجود دارد.</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>نشانه</th>
+                                <th>معنا</th>
+                                <th>برچسب در مدل</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="swatch" style="background:#0f766e"></span>سبز تیره با شکل آدمک</td>
+                                <td>شخص، یعنی یکی از نقش‌های کاربری.</td>
+                                <td dir="ltr">Person</td>
+                            </tr>
+                            <tr>
+                                <td><span class="swatch" style="background:#3730a3"></span>بنفش تیره</td>
+                                <td>سیستم مورد بررسی، یعنی سامانه‌ی مدیریت عملکرد.</td>
+                                <td dir="ltr">PMS Team, PMS System</td>
+                            </tr>
+                            <tr>
+                                <td><span class="swatch" style="background:#4f46e5"></span>بنفش</td>
+                                <td>کانتینرهای PMS که تیم PMS مالک آن‌هاست.</td>
+                                <td dir="ltr">PMS Team</td>
+                            </tr>
+                            <tr>
+                                <td><span class="swatch" style="background:#c7d2fe"></span>بنفش روشن</td>
+                                <td>کامپوننت‌های درون کانتینرهای PMS.</td>
+                                <td dir="ltr">PMS Component</td>
+                            </tr>
+                            <tr>
+                                <td><span class="swatch" style="background:#b45309"></span>نارنجی</td>
+                                <td>سیستم FC و کانتینرهای آن که تیم دیگری مالک آن‌هاست.</td>
+                                <td dir="ltr">FC Team, FC System</td>
+                            </tr>
+                            <tr>
+                                <td><span class="swatch" style="background:#64748b"></span>خاکستری</td>
+                                <td>سیستم‌های بیرونی دیگر.</td>
+                                <td dir="ltr">External System</td>
+                            </tr>
+                            <tr>
+                                <td>استوانه</td>
+                                <td>محل ذخیره‌ی داده (پایگاه داده یا حافظه‌ی نهان).</td>
+                                <td dir="ltr">Database, Cache</td>
+                            </tr>
+                            <tr>
+                                <td>لوله‌ی افقی</td>
+                                <td>تاپیک Kafka.</td>
+                                <td dir="ltr">Topic</td>
+                            </tr>
+                            <tr>
+                                <td>پنجره‌ی مرورگر</td>
+                                <td>اپلیکیشن تک‌صفحه‌ای که در مرورگر اجرا می‌شود.</td>
+                                <td dir="ltr">Web Browser</td>
+                            </tr>
+                            <tr>
+                                <td>دستگاه دستی</td>
+                                <td>اپلیکیشن روی اسکنر دستی.</td>
+                                <td dir="ltr">Handheld</td>
+                            </tr>
+                            <tr>
+                                <td>جعبه با گوشه‌های گرد</td>
+                                <td>فرایند پس‌زمینه که درخواست مستقیم کاربر را پاسخ نمی‌دهد.</td>
+                                <td dir="ltr">Worker</td>
+                            </tr>
+                            <tr>
+                                <td>حاشیه‌ی خط‌چین</td>
+                                <td>کتابخانه‌ی مشترک میان چند کانتینر، یا شبیه‌ساز در محیط توسعه.</td>
+                                <td dir="ltr">Shared Library, Stub</td>
+                            </tr>
+                            <tr>
+                                <td>خط ممتد خاکستری</td>
+                                <td>ارتباط همگام، مانند فراخوانی HTTP یا کوئری SQL.</td>
+                                <td dir="ltr">Relationship</td>
+                            </tr>
+                            <tr>
+                                <td>خط‌چین نارنجی</td>
+                                <td>ارتباط ناهمگام از طریق Kafka.</td>
+                                <td dir="ltr">Async</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2 id="s3">تعریف سبک‌ها با برچسب</h2>
+                <p>در Structurizr سبک‌ها به المانها و ارتباط‌ها مستقیماً داده نمی‌شوند و به <strong>برچسب‌ها</strong>
+                    متصل می‌شوند. هر المان به صورت خودکار برچسب‌هایی مانند <code>Element</code> و <code>Container</code>
+                    دارد و ما هم می‌توانیم برچسب‌های دلخواه به آن اضافه کنیم. سبک‌ها به ترتیب برچسب‌های المان اعمال
+                    می‌شوند، یعنی برچسبی که دیرتر آمده است ویژگی‌های برچسب‌های قبلی را بازنویسی می‌کند.</p>
+                <p>از همین قاعده برای جدا کردن دو موضوع استفاده کرده‌ایم. برچسب تیم، مانند <code>PMS Team</code>، رنگ را
+                    تعیین می‌کند و برچسب نوع، مانند <code>Database</code>، شکل و آیکون را. به همین دلیل در تعریف
+                    کانتینرها همیشه برچسب تیم را پیش از برچسب نوع نوشته‌ایم، مثلاً
+                    <code>tags "PMS Team" "Database"</code>.
+                </p>
+                <figure class="code">
+                    <div class="code-title" dir="ltr"><span>views/styles.dsl</span><button class="copy" type="button"
+                            title="کپی">کپی</button></div>
+                    <pre dir="ltr" class="lang-dsl"><code><span class="k">styles</span> <span class="b">{</span>
+    <span class="k">element</span> <span class="s">&quot;Element&quot;</span> <span class="b">{</span>
+        <span class="k">color</span> <span class="n">#ffffff</span>
+        <span class="k">strokeWidth</span> 2
+        <span class="k">fontSize</span> 22
+    <span class="b">}</span>
+
+    <span class="c">// People</span>
+    <span class="k">element</span> <span class="s">&quot;Person&quot;</span> <span class="b">{</span>
+        <span class="k">shape</span> <span class="id">Person</span>
+        <span class="k">background</span> <span class="n">#0f766e</span>
+        <span class="k">stroke</span> <span class="n">#0b5d57</span>
+    <span class="b">}</span>
+
+    <span class="c">// Software systems</span>
+    <span class="k">element</span> <span class="s">&quot;Software System&quot;</span> <span class="b">{</span>
+        <span class="k">background</span> <span class="n">#64748b</span>
+        <span class="k">stroke</span> <span class="n">#475569</span>
+    <span class="b">}</span>
+    <span class="k">element</span> <span class="s">&quot;External System&quot;</span> <span class="b">{</span>
+        <span class="k">background</span> <span class="n">#64748b</span>
+        <span class="k">stroke</span> <span class="n">#475569</span>
+    <span class="b">}</span>
+    <span class="k">element</span> <span class="s">&quot;HR System&quot;</span> <span class="b">{</span>
+        <span class="k">icon</span> ../<span class="id">icons</span>/<span class="id">attendance.svg</span>
+    <span class="b">}</span>
+    <span class="k">element</span> <span class="s">&quot;Payroll System&quot;</span> <span class="b">{</span>
+        <span class="k">icon</span> ../<span class="id">icons</span>/<span class="id">payroll.svg</span>
+    <span class="b">}</span>
+    <span class="k">element</span> <span class="s">&quot;Identity&quot;</span> <span class="b">{</span>
+        <span class="k">icon</span> ../<span class="id">icons</span>/<span class="id">identity.svg</span>
+    <span class="b">}</span>
+
+    <span class="c">// PMS team (system in scope)</span>
+    <span class="k">element</span> <span class="s">&quot;PMS Team&quot;</span> <span class="b">{</span>
+        <span class="k">background</span> <span class="n">#4f46e5</span>
+        <span class="k">stroke</span> <span class="n">#3730a3</span>
+    <span class="b">}</span>
+    <span class="k">element</span> <span class="s">&quot;PMS System&quot;</span> <span class="b">{</span>
+        <span class="k">background</span> <span class="n">#3730a3</span>
+        <span class="k">stroke</span> <span class="n">#312e81</span>
+        <span class="k">icon</span> ../<span class="id">icons</span>/<span class="id">performance.svg</span>
+    <span class="b">}</span>
+    <span class="k">element</span> <span class="s">&quot;PMS Component&quot;</span> <span class="b">{</span>
+        <span class="k">background</span> <span class="n">#c7d2fe</span>
+        <span class="k">stroke</span> <span class="n">#4f46e5</span>
+        <span class="k">color</span> <span class="n">#1e1b4b</span>
+    <span class="b">}</span>
+
+    <span class="c">// FC team</span>
+    <span class="k">element</span> <span class="s">&quot;FC Team&quot;</span> <span class="b">{</span>
+        <span class="k">background</span> <span class="n">#d97706</span>
+        <span class="k">stroke</span> <span class="n">#b45309</span>
+    <span class="b">}</span>
+    <span class="k">element</span> <span class="s">&quot;FC System&quot;</span> <span class="b">{</span>
+        <span class="k">background</span> <span class="n">#b45309</span>
+        <span class="k">stroke</span> <span class="n">#92400e</span>
+        <span class="k">icon</span> ../<span class="id">icons</span>/<span class="id">warehouse.svg</span>
+    <span class="b">}</span>
+
+    <span class="c">// Container types: shape and icon only, the team tag decides the colour</span>
+    <span class="k">element</span> <span class="s">&quot;Web Browser&quot;</span> <span class="b">{</span>
+        <span class="k">shape</span> <span class="id">WebBrowser</span>
+        <span class="k">icon</span> ../<span class="id">icons</span>/<span class="id">dashboard.svg</span>
+    <span class="b">}</span>
+    <span class="k">element</span> <span class="s">&quot;Handheld&quot;</span> <span class="b">{</span>
+        <span class="k">shape</span> <span class="id">MobileDevicePortrait</span>
+        <span class="k">icon</span> ../<span class="id">icons</span>/<span class="id">scanner.svg</span>
+        <span class="k">width</span> 450
+        <span class="k">height</span> 520
+    <span class="b">}</span>
+    <span class="k">element</span> <span class="s">&quot;Web Server&quot;</span> <span class="b">{</span>
+        <span class="k">icon</span> ../<span class="id">icons</span>/<span class="id">settings.svg</span>
+    <span class="b">}</span>
+    <span class="k">element</span> <span class="s">&quot;API&quot;</span> <span class="b">{</span>
+        <span class="k">icon</span> ../<span class="id">icons</span>/<span class="id">api.svg</span>
+    <span class="b">}</span>
+    <span class="k">element</span> <span class="s">&quot;Worker&quot;</span> <span class="b">{</span>
+        <span class="k">shape</span> <span class="id">RoundedBox</span>
+        <span class="k">icon</span> ../<span class="id">icons</span>/<span class="id">worker.svg</span>
+    <span class="b">}</span>
+    <span class="k">element</span> <span class="s">&quot;Database&quot;</span> <span class="b">{</span>
+        <span class="k">shape</span> <span class="id">Cylinder</span>
+        <span class="k">icon</span> ../<span class="id">icons</span>/<span class="id">database.svg</span>
+    <span class="b">}</span>
+    <span class="k">element</span> <span class="s">&quot;Cache&quot;</span> <span class="b">{</span>
+        <span class="k">shape</span> <span class="id">Cylinder</span>
+        <span class="k">icon</span> ../<span class="id">icons</span>/<span class="id">cache.svg</span>
+    <span class="b">}</span>
+    <span class="k">element</span> <span class="s">&quot;Topic&quot;</span> <span class="b">{</span>
+        <span class="k">shape</span> <span class="id">Pipe</span>
+        <span class="k">icon</span> ../<span class="id">icons</span>/<span class="id">topic.svg</span>
+    <span class="b">}</span>
+
+    <span class="c">// Component that is a shared library used by more than one container</span>
+    <span class="k">element</span> <span class="s">&quot;Shared Library&quot;</span> <span class="b">{</span>
+        <span class="k">border</span> <span class="id">Dashed</span>
+    <span class="b">}</span>
+
+    <span class="c">// Deployment</span>
+    <span class="k">element</span> <span class="s">&quot;Deployment Node&quot;</span> <span class="b">{</span>
+        <span class="k">color</span> <span class="n">#1f2937</span>
+        <span class="k">background</span> <span class="n">#ffffff</span>
+        <span class="k">stroke</span> <span class="n">#64748b</span>
+    <span class="b">}</span>
+    <span class="k">element</span> <span class="s">&quot;Infrastructure Node&quot;</span> <span class="b">{</span>
+        <span class="k">background</span> <span class="n">#e2e8f0</span>
+        <span class="k">stroke</span> <span class="n">#64748b</span>
+        <span class="k">color</span> <span class="n">#1f2937</span>
+    <span class="b">}</span>
+    <span class="k">element</span> <span class="s">&quot;Stub&quot;</span> <span class="b">{</span>
+        <span class="k">border</span> <span class="id">Dashed</span>
+    <span class="b">}</span>
+
+    <span class="c">// Groups</span>
+    <span class="k">element</span> <span class="s">&quot;Group&quot;</span> <span class="b">{</span>
+        <span class="k">color</span> <span class="n">#475569</span>
+        <span class="k">stroke</span> <span class="n">#94a3b8</span>
+    <span class="b">}</span>
+
+    <span class="c">// Relationships</span>
+    <span class="k">relationship</span> <span class="s">&quot;Relationship&quot;</span> <span class="b">{</span>
+        <span class="k">color</span> <span class="n">#475569</span>
+        <span class="k">style</span> <span class="id">Solid</span>
+        <span class="k">thickness</span> 2
+        <span class="k">fontSize</span> 22
+        <span class="k">width</span> 320
+    <span class="b">}</span>
+    <span class="k">relationship</span> <span class="s">&quot;Async&quot;</span> <span class="b">{</span>
+        <span class="k">color</span> <span class="n">#b45309</span>
+        <span class="k">style</span> <span class="id">Dashed</span>
+    <span class="b">}</span>
+<span class="b">}</span>
+
+<span class="c">// Every diagram uses the same font so that text measurement is identical</span>
+<span class="c">// when the diagrams are exported and when they are displayed on the website.</span>
+<span class="k">branding</span> <span class="b">{</span>
+    <span class="k">font</span> <span class="s">&quot;Open Sans&quot;</span>
+<span class="b">}</span></code></pre>
+                </figure>
+
+                <h2 id="s4">آیکون‌ها</h2>
+                <p>آیکون‌ها به خواننده کمک می‌کنند نوع المان را سریع‌تر تشخیص دهد. Structurizr آیکون را از یک فایل محلی
+                    یا یک نشانی اینترنتی می‌خواند و هنگام پردازش فایل <bdi>DSL</bdi>، فایل‌های محلی را داخل مدل جاسازی
+                    می‌کند. به همین دلیل نمودارهای صادرشده بدون اتصال به اینترنت هم آیکون‌ها را نشان می‌دهند. مسیر فایل
+                    آیکون نسبت به فایلی که دستور <code>icon</code> در آن نوشته شده است سنجیده می‌شود. چون سبک‌ها در
+                    پوشه‌ی <bdi>views</bdi> هستند، مسیر آیکون‌ها را به صورت <bdi>../icons/...</bdi> نوشته‌ایم.</p>
+                <p>آیکون‌های این دوره ساده و تک‌رنگ طراحی شده‌اند تا روی همه‌ی رنگ‌های پس‌زمینه دیده شوند. اگر از آیکون
+                    محصولات تجاری استفاده می‌کنید، مدل <bdi>C4</bdi> توصیه می‌کند معنای آن‌ها را هم در راهنمای نمودار
+                    بیاورید، چون همه‌ی خوانندگان آن‌ها را نمی‌شناسند.</p>
+
+                <h2 id="s5">راهنمای نمودار</h2>
+                <p>ابزار Structurizr برای هر نما یک راهنما می‌سازد که فقط سبک‌های به‌کاررفته در همان نما را نشان می‌دهد.
+                    در این دوره زیر هر نمودار دکمه‌ای به نام «نمایش راهنمای نمودار» قرار داده‌ایم که همین راهنما را
+                    نمایش می‌دهد. در راهنمای Structurizr هر المان با فهرست برچسب‌هایش نام‌گذاری می‌شود، پس هرچه برچسب‌ها
+                    گویاتر باشند، راهنما هم خواناتر است.</p>
+                <figure class="diagram" id="fig-pms-containers">
+                    <div class="diagram-frame" data-full="diagrams/pms-containers.svg"
+                        title="برای بزرگ‌نمایی کلیک کنید"><img src="diagrams/pms-containers.svg" alt="pms-containers"
+                            loading="lazy"></div>
+
+                    <div class="diagram-tools">
+                        <button type="button" class="btn" data-zoom="diagrams/pms-containers.svg">بزرگ‌نمایی</button>
+                        <button type="button" class="btn ghost" data-key="diagrams/pms-containers-key.svg">نمایش راهنمای
+                            نمودار</button>
+                        <a class="btn ghost" href="diagrams/pms-containers.svg" download>دانلود SVG</a>
+                        <a class="btn ghost" href="diagrams/pms-containers.png" download>دانلود PNG</a>
+                        <span class="view-key" dir="ltr">view: pms-containers</span>
+                    </div>
+                </figure>
+                <div class="box ok">
+                    <h4>یک آزمون ساده برای نشانه‌گذاری</h4>
+                    <p>نمودار را بدون هیچ توضیحی به یکی از همکارانتان نشان دهید و از او بخواهید آن را برایتان شرح دهد.
+                        هر جا مکث کرد یا اشتباه برداشت کرد، نشانه‌گذاری نمودار به اصلاح نیاز دارد. فهرست کامل پرسش‌های
+                        بازبینی در درس <a href="checklist.html">چک‌لیست بازبینی</a> آمده است.</p>
+                </div>
+
+            </article>
+            <nav class="pager"><a class="prev" href="deployment.html"><small>درس قبلی</small>استقرار</a><a class="next"
+                    href="organizing.html"><small>درس بعدی</small>سازمان‌دهی و ایمپورت DSL</a></nav>
+        </main>
+    </div>
+    <div class="lightbox" id="lightbox" hidden>
+        <div class="lb-bar">
+            <button type="button" data-act="in" title="بزرگ‌تر">+</button>
+            <button type="button" data-act="out" title="کوچک‌تر">−</button>
+            <button type="button" data-act="fit" title="اندازه‌ی صفحه">اندازه‌ی صفحه</button>
+            <a data-act="open" target="_blank">باز کردن در tab جدید</a>
+            <button type="button" data-act="close" title="بستن">بستن ✕</button>
+        </div>
+        <div class="lb-stage"><img alt=""></div>
+        <p class="lb-hint">برای بزرگ‌نمایی از چرخ ماوس و برای جابه‌جایی از کشیدن استفاده کنید.</p>
+    </div>
+    <script src="assets/js/site.js"></script>
+</body>
+
+</html>

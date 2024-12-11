@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>نقشه‌ی کامل معماری | راهنمای به‌کارگیری C4 Model</title>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+</head>
+
+<body data-page="explorer">
+  <header class="topbar">
+    <button class="menu-toggle" type="button" aria-label="فهرست درس‌ها">☰</button>
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt=""><span>راهنمای به‌کارگیری
+        <bdi>C4 Model</bdi></span></a>
+    <span class="brand-sub">طراحی سامانه مدیریت عملکرد و بهره‌گیری از <bdi>Structurizr DSL</bdi></span>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <h4>مقدمه</h4>
+      <ol>
+        <li><a href="index.html"><span class="num">۰</span>شروع</a></li>
+        <li><a href="c4-basics.html"><span class="num">۱</span>مدل C4 چیست؟</a></li>
+        <li><a href="case-study.html"><span class="num">۲</span>مطالعه‌ی موردی</a></li>
+        <li><a href="structurizr.html"><span class="num">۳</span>آشنایی با Structurizr DSL</a></li>
+      </ol>
+      <h4>نمودارها</h4>
+      <ol>
+        <li><a href="landscape.html"><span class="num">۴</span>چشم‌انداز سیستم‌ها</a></li>
+        <li><a href="context.html"><span class="num">۵</span>System Context</a></li>
+        <li><a href="container.html"><span class="num">۶</span>کانتینر</a></li>
+        <li><a href="component.html"><span class="num">۷</span>کامپوننت</a></li>
+        <li><a href="code.html"><span class="num">۸</span>کد</a></li>
+        <li><a href="dynamic.html"><span class="num">۹</span>Dynamic</a></li>
+        <li><a href="deployment.html"><span class="num">۱۰</span>استقرار</a></li>
+      </ol>
+      <h4>ابزار و روش</h4>
+      <ol>
+        <li><a href="notation.html"><span class="num">۱۱</span>رنگ، شکل و راهنما</a></li>
+        <li><a href="organizing.html"><span class="num">۱۲</span>سازمان‌دهی و ایمپورت DSL</a></li>
+        <li><a href="adr.html"><span class="num">۱۳</span>تصمیم‌های معماری (ADR)</a></li>
+      </ol>
+      <h4>جمع‌بندی</h4>
+      <ol>
+        <li><a href="explorer.html" class="active"><span class="num">۱۴</span>نقشه‌ی کامل معماری</a></li>
+        <li><a href="checklist.html"><span class="num">۱۵</span>چک‌لیست و واژه‌نامه</a></li>
+        <li><a href="source.html"><span class="num">۱۶</span>فایل‌های workspace</a></li>
+      </ol>
+    </aside>
+    <main class="content">
+      <p class="kicker">جمع‌بندی · درس ۱۴</p>
+      <h1>نقشه‌ی کامل معماری</h1>
+
+      <article class="lesson">
+        <p>در این صفحه همه‌ی نمودارهای سامانه‌ی مدیریت عملکرد را یک‌جا می‌بینیم. زبانه‌ها از بالاترین ارتفاع شروع
+          می‌شوند و در هر زبانه یک سطح پایین‌تر می‌رویم. زیر هر نمودار پیوندهایی برای بزرگ‌نمایی روی المان‌های آن و رفتن
+          به درس مربوط آمده است. با این صفحه می‌توان کل معماری را برای یک عضو تازه‌وارد تیم در چند دقیقه توضیح داد.</p>
+
+        <div class="tabs" role="tablist">
+          <button type="button" data-tab="t-landscape">۱. چشم‌انداز</button>
+          <button type="button" data-tab="t-context">۲. زمینه</button>
+          <button type="button" data-tab="t-containers">۳. کانتینر</button>
+          <button type="button" data-tab="t-components">۴. کامپوننت</button>
+          <button type="button" data-tab="t-code">۵. کد</button>
+          <button type="button" data-tab="t-dynamic">Dynamic</button>
+          <button type="button" data-tab="t-deployment">استقرار</button>
+        </div>
+
+        <section class="tab-panel" id="t-landscape">
+          <h3>حوزه‌ی عملیات انبار</h3>
+          <p>این نمودار همه‌ی افراد و سیستم‌هایی را نشان می‌دهد که در سنجش و پاداش‌دهی عملکرد نقش دارند. سامانه‌ی مدیریت
+            عملکرد سیستم تازه‌ای است که در این دوره طراحی می‌شود و بقیه‌ی سیستم‌ها پیش‌تر وجود داشته‌اند.</p>
+          <figure class="diagram" id="fig-landscape">
+            <div class="diagram-frame" data-full="diagrams/landscape.svg" title="برای بزرگ‌نمایی کلیک کنید"><img
+                src="diagrams/landscape.svg" alt="landscape" loading="lazy"></div>
+
+            <div class="diagram-tools">
+              <button type="button" class="btn" data-zoom="diagrams/landscape.svg">بزرگ‌نمایی</button>
+              <button type="button" class="btn ghost" data-key="diagrams/landscape-key.svg">نمایش راهنمای
+                نمودار</button>
+              <a class="btn ghost" href="diagrams/landscape.svg" download>دانلود SVG</a>
+              <a class="btn ghost" href="diagrams/landscape.png" download>دانلود PNG</a>
+              <span class="view-key" dir="ltr">view: landscape</span>
+            </div>
+          </figure>
+          <div class="zoom-links"><a class="btn" href="#t-context" data-goto-tab="t-context">بزرگ‌نمایی روی سامانه‌ی
+              مدیریت عملکرد</a><a class="btn ghost" href="landscape.html">درس نمودار چشم‌انداز</a></div>
+        </section>
+
+        <section class="tab-panel" id="t-context">
+          <h3>سامانه‌ی مدیریت عملکرد و اطرافش</h3>
+          <p>سامانه‌ی PMS در مرکز قرار دارد. پنج نقش کاربری از آن استفاده می‌کنند و سامانه به FC، راهکاران، Inshift و
+            سرویس هویت وابسته است. نمودار دوم همین زمینه را برای نسخه‌ی اول سامانه و بدون بخش پاداش نشان می‌دهد.</p>
+          <figure class="diagram" id="fig-pms-context">
+            <div class="diagram-frame" data-full="diagrams/pms-context.svg" title="برای بزرگ‌نمایی کلیک کنید"><img
+                src="diagrams/pms-context.svg" alt="pms-context" loading="lazy"></div>
+
+            <div class="diagram-tools">
+              <button type="button" class="btn" data-zoom="diagrams/pms-context.svg">بزرگ‌نمایی</button>
+              <button type="button" class="btn ghost" data-key="diagrams/pms-context-key.svg">نمایش راهنمای
+                نمودار</button>
+              <a class="btn ghost" href="diagrams/pms-context.svg" download>دانلود SVG</a>
+              <a class="btn ghost" href="diagrams/pms-context.png" download>دانلود PNG</a>
+              <span class="view-key" dir="ltr">view: pms-context</span>
+            </div>
+          </figure>
+          <figure class="diagram" id="fig-pms-context-mvp">
+            <div class="diagram-frame" data-full="diagrams/pms-context-mvp.svg" title="برای بزرگ‌نمایی کلیک کنید"><img
+                src="diagrams/pms-context-mvp.svg" alt="pms-context-mvp" loading="lazy"></div>
+
+            <div class="diagram-tools">
+              <button type="button" class="btn" data-zoom="diagrams/pms-context-mvp.svg">بزرگ‌نمایی</button>
+              <button type="button" class="btn ghost" data-key="diagrams/pms-context-mvp-key.svg">نمایش راهنمای
+                نمودار</button>
+              <a class="btn ghost" href="diagrams/pms-context-mvp.svg" download>دانلود SVG</a>
+              <a class="btn ghost" href="diagrams/pms-context-mvp.png" download>دانلود PNG</a>
+              <span class="view-key" dir="ltr">view: pms-context-mvp</span>
+            </div>
+          </figure>
+          <div class="zoom-links"><a class="btn" href="#t-containers" data-goto-tab="t-containers">بزرگ‌نمایی روی
+              کانتینرهای PMS</a><a class="btn ghost" href="context.html">درس نمودار زمینه</a></div>
+        </section>
+
+        <section class="tab-panel" id="t-containers">
+          <h3>کانتینرهای PMS و FC</h3>
+          <p>سامانه‌ی PMS از یک اپلیکیشن وب، یک API، یک Worker، پایگاه داده‌ی MySQL و حافظه‌ی نهان Redis تشکیل شده است.
+            نمودار دوم کانتینرهای FC را از دید تیم FC نشان می‌دهد که تاپیک فعالیت اپراتورها هم یکی از آن‌هاست.</p>
+          <figure class="diagram" id="fig-pms-containers">
+            <div class="diagram-frame" data-full="diagrams/pms-containers.svg" title="برای بزرگ‌نمایی کلیک کنید"><img
+                src="diagrams/pms-containers.svg" alt="pms-containers" loading="lazy"></div>
+
+            <div class="diagram-tools">
+              <button type="button" class="btn" data-zoom="diagrams/pms-containers.svg">بزرگ‌نمایی</button>
+              <button type="button" class="btn ghost" data-key="diagrams/pms-containers-key.svg">نمایش راهنمای
+                نمودار</button>
+              <a class="btn ghost" href="diagrams/pms-containers.svg" download>دانلود SVG</a>
+              <a class="btn ghost" href="diagrams/pms-containers.png" download>دانلود PNG</a>
+              <span class="view-key" dir="ltr">view: pms-containers</span>
+            </div>
+          </figure>
+          <figure class="diagram" id="fig-fc-containers">
+            <div class="diagram-frame" data-full="diagrams/fc-containers.svg" title="برای بزرگ‌نمایی کلیک کنید"><img
+                src="diagrams/fc-containers.svg" alt="fc-containers" loading="lazy"></div>
+
+            <div class="diagram-tools">
+              <button type="button" class="btn" data-zoom="diagrams/fc-containers.svg">بزرگ‌نمایی</button>
+              <button type="button" class="btn ghost" data-key="diagrams/fc-containers-key.svg">نمایش راهنمای
+                نمودار</button>
+              <a class="btn ghost" href="diagrams/fc-containers.svg" download>دانلود SVG</a>
+              <a class="btn ghost" href="diagrams/fc-containers.png" download>دانلود PNG</a>
+              <span class="view-key" dir="ltr">view: fc-containers</span>
+            </div>
+          </figure>
+          <div class="zoom-links"><a class="btn" href="#t-components" data-goto-tab="t-components">بزرگ‌نمایی روی PMS
+              API و PMS Worker</a><a class="btn ghost" href="container.html">درس نمودار کانتینر</a><a class="btn ghost"
+              href="adr.html#adr-0004">چرا API و Worker جدا هستند؟</a></div>
+        </section>
+
+        <section class="tab-panel" id="t-components">
+          <h3>کامپوننت‌های API و Worker</h3>
+          <p>کانتینر API از ماژول‌های قابلیت تشکیل شده است که در سه گروه دسته‌بندی شده‌اند. Worker یک زنجیره‌ی پردازش
+            رویداد و سه کار زمان‌بندی‌شده دارد.</p>
+          <figure class="diagram" id="fig-pms-api-components">
+            <div class="diagram-frame" data-full="diagrams/pms-api-components.svg" title="برای بزرگ‌نمایی کلیک کنید">
+              <img src="diagrams/pms-api-components.svg" alt="pms-api-components" loading="lazy">
+            </div>
+
+            <div class="diagram-tools">
+              <button type="button" class="btn" data-zoom="diagrams/pms-api-components.svg">بزرگ‌نمایی</button>
+              <button type="button" class="btn ghost" data-key="diagrams/pms-api-components-key.svg">نمایش راهنمای
+                نمودار</button>
+              <a class="btn ghost" href="diagrams/pms-api-components.svg" download>دانلود SVG</a>
+              <a class="btn ghost" href="diagrams/pms-api-components.png" download>دانلود PNG</a>
+              <span class="view-key" dir="ltr">view: pms-api-components</span>
+            </div>
+          </figure>
+          <figure class="diagram" id="fig-pms-worker-components">
+            <div class="diagram-frame" data-full="diagrams/pms-worker-components.svg" title="برای بزرگ‌نمایی کلیک کنید">
+              <img src="diagrams/pms-worker-components.svg" alt="pms-worker-components" loading="lazy">
+            </div>
+
+            <div class="diagram-tools">
+              <button type="button" class="btn" data-zoom="diagrams/pms-worker-components.svg">بزرگ‌نمایی</button>
+              <button type="button" class="btn ghost" data-key="diagrams/pms-worker-components-key.svg">نمایش راهنمای
+                نمودار</button>
+              <a class="btn ghost" href="diagrams/pms-worker-components.svg" download>دانلود SVG</a>
+              <a class="btn ghost" href="diagrams/pms-worker-components.png" download>دانلود PNG</a>
+              <span class="view-key" dir="ltr">view: pms-worker-components</span>
+            </div>
+          </figure>
+          <div class="zoom-links"><a class="btn" href="#t-code" data-goto-tab="t-code">بزرگ‌نمایی روی Score Engine</a><a
+              class="btn ghost" href="component.html">درس نمودار کامپوننت</a></div>
+        </section>
+
+        <section class="tab-panel" id="t-code">
+          <h3>درون Score Engine</h3>
+          <p>کامپوننت Score Engine امتیاز هر رویداد را با قاعده‌هایی حساب می‌کند که هر کدام یک پیاده‌سازی از رابط
+            <code>ScoreRule</code> هستند.
+          </p>
+          <figure class="diagram">
+            <div class="diagram-frame" data-full="diagrams/code-score-engine.svg"><img
+                src="diagrams/code-score-engine.svg" alt="" loading="lazy"></div>
+            <div class="diagram-tools"><button type="button" class="btn"
+                data-zoom="diagrams/code-score-engine.svg">بزرگ‌نمایی</button>
+              <a class="btn ghost" href="diagrams/code-score-engine.svg" download>دانلود SVG</a><a class="btn ghost"
+                href="diagrams/code-score-engine.png" download>دانلود PNG</a>
+            </div>
+          </figure>
+          <div class="zoom-links"><a class="btn ghost" href="code.html">درس نمودار کد</a><a class="btn ghost"
+              href="adr.html#adr-0009">قاعده‌ی ۱۰۰۰ امتیاز در ساعت</a></div>
+        </section>
+
+        <section class="tab-panel" id="t-dynamic">
+          <h3>رفتار در زمان اجرا</h3>
+          <p>نمودار اول در سطح کانتینر نشان می‌دهد شمارنده‌ی لحظه‌ای پس از یک برداشت چگونه به‌روز می‌شود. نمودار دوم در
+            سطح کامپوننت ثبت و تأیید کار متفرقه را نشان می‌دهد.</p>
+          <figure class="diagram" id="fig-live-stats-flow">
+            <div class="diagram-frame" data-full="diagrams/live-stats-flow.svg" title="برای بزرگ‌نمایی کلیک کنید"><img
+                src="diagrams/live-stats-flow.svg" alt="live-stats-flow" loading="lazy"></div>
+
+            <div class="diagram-tools">
+              <button type="button" class="btn" data-zoom="diagrams/live-stats-flow.svg">بزرگ‌نمایی</button>
+              <button type="button" class="btn ghost" data-key="diagrams/live-stats-flow-key.svg">نمایش راهنمای
+                نمودار</button>
+              <a class="btn ghost" href="diagrams/live-stats-flow.svg" download>دانلود SVG</a>
+              <a class="btn ghost" href="diagrams/live-stats-flow.png" download>دانلود PNG</a>
+              <span class="view-key" dir="ltr">view: live-stats-flow</span>
+            </div>
+          </figure>
+          <figure class="diagram" id="fig-other-work-flow">
+            <div class="diagram-frame" data-full="diagrams/other-work-flow.svg" title="برای بزرگ‌نمایی کلیک کنید"><img
+                src="diagrams/other-work-flow.svg" alt="other-work-flow" loading="lazy"></div>
+
+            <div class="diagram-tools">
+              <button type="button" class="btn" data-zoom="diagrams/other-work-flow.svg">بزرگ‌نمایی</button>
+              <button type="button" class="btn ghost" data-key="diagrams/other-work-flow-key.svg">نمایش راهنمای
+                نمودار</button>
+              <a class="btn ghost" href="diagrams/other-work-flow.svg" download>دانلود SVG</a>
+              <a class="btn ghost" href="diagrams/other-work-flow.png" download>دانلود PNG</a>
+              <span class="view-key" dir="ltr">view: other-work-flow</span>
+            </div>
+          </figure>
+          <div class="zoom-links"><a class="btn ghost" href="dynamic.html">درس نمودار Dynamic</a></div>
+        </section>
+
+        <section class="tab-panel" id="t-deployment">
+          <h3>استقرار در محیط عملیاتی و محیط توسعه</h3>
+          <p>همان کانتینرها در محیط عملیاتی روی Kubernetes و خوشه‌های داده‌ی مرکز داده اجرا می‌شوند و در محیط توسعه روی
+            رایانه‌ی توسعه‌دهنده با Docker Compose.</p>
+          <figure class="diagram" id="fig-deployment-production">
+            <div class="diagram-frame" data-full="diagrams/deployment-production.svg" title="برای بزرگ‌نمایی کلیک کنید">
+              <img src="diagrams/deployment-production.svg" alt="deployment-production" loading="lazy">
+            </div>
+
+            <div class="diagram-tools">
+              <button type="button" class="btn" data-zoom="diagrams/deployment-production.svg">بزرگ‌نمایی</button>
+              <button type="button" class="btn ghost" data-key="diagrams/deployment-production-key.svg">نمایش راهنمای
+                نمودار</button>
+              <a class="btn ghost" href="diagrams/deployment-production.svg" download>دانلود SVG</a>
+              <a class="btn ghost" href="diagrams/deployment-production.png" download>دانلود PNG</a>
+              <span class="view-key" dir="ltr">view: deployment-production</span>
+            </div>
+          </figure>
+          <figure class="diagram" id="fig-deployment-development">
+            <div class="diagram-frame" data-full="diagrams/deployment-development.svg"
+              title="برای بزرگ‌نمایی کلیک کنید"><img src="diagrams/deployment-development.svg"
+                alt="deployment-development" loading="lazy"></div>
+
+            <div class="diagram-tools">
+              <button type="button" class="btn" data-zoom="diagrams/deployment-development.svg">بزرگ‌نمایی</button>
+              <button type="button" class="btn ghost" data-key="diagrams/deployment-development-key.svg">نمایش راهنمای
+                نمودار</button>
+              <a class="btn ghost" href="diagrams/deployment-development.svg" download>دانلود SVG</a>
+              <a class="btn ghost" href="diagrams/deployment-development.png" download>دانلود PNG</a>
+              <span class="view-key" dir="ltr">view: deployment-development</span>
+            </div>
+          </figure>
+          <div class="zoom-links"><a class="btn ghost" href="deployment.html">درس نمودار استقرار</a></div>
+        </section>
+
+        <h2 id="s1">فهرست همه‌ی نماها</h2>
+        <p>جدول زیر همه‌ی نماهای workspace را با کلید آن‌ها در فایل <bdi>DSL</bdi> نشان می‌دهد. با این کلید می‌توان هر
+          نما را در Structurizr Lite پیدا کرد.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>نما</th>
+                <th>نوع</th>
+                <th>دامنه</th>
+                <th>کلید</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>حوزه‌ی عملیات انبار</td>
+                <td>چشم‌انداز سیستم‌ها</td>
+                <td>همه‌ی سیستم‌ها</td>
+                <td dir="ltr">landscape</td>
+              </tr>
+              <tr>
+                <td>سامانه‌ی مدیریت عملکرد</td>
+                <td>System Context (فیلترشده)</td>
+                <td>PMS</td>
+                <td dir="ltr">pms-context</td>
+              </tr>
+              <tr>
+                <td>نسخه‌ی اول سامانه</td>
+                <td>System Context (فیلترشده)</td>
+                <td>PMS</td>
+                <td dir="ltr">pms-context-mvp</td>
+              </tr>
+              <tr>
+                <td>کانتینرهای PMS</td>
+                <td>کانتینر</td>
+                <td>PMS</td>
+                <td dir="ltr">pms-containers</td>
+              </tr>
+              <tr>
+                <td>کانتینرهای FC</td>
+                <td>کانتینر</td>
+                <td>FC</td>
+                <td dir="ltr">fc-containers</td>
+              </tr>
+              <tr>
+                <td>کامپوننت‌های API</td>
+                <td>کامپوننت</td>
+                <td>PMS API</td>
+                <td dir="ltr">pms-api-components</td>
+              </tr>
+              <tr>
+                <td>کامپوننت‌های Worker</td>
+                <td>کامپوننت</td>
+                <td>PMS Worker</td>
+                <td dir="ltr">pms-worker-components</td>
+              </tr>
+              <tr>
+                <td>شمارنده‌ی لحظه‌ای</td>
+                <td>Dynamic</td>
+                <td>PMS</td>
+                <td dir="ltr">live-stats-flow</td>
+              </tr>
+              <tr>
+                <td>ثبت و تأیید کار متفرقه</td>
+                <td>Dynamic</td>
+                <td>PMS API</td>
+                <td dir="ltr">other-work-flow</td>
+              </tr>
+              <tr>
+                <td>محیط عملیاتی</td>
+                <td>استقرار</td>
+                <td>همه‌ی سیستم‌ها</td>
+                <td dir="ltr">deployment-production</td>
+              </tr>
+              <tr>
+                <td>محیط توسعه</td>
+                <td>استقرار</td>
+                <td>همه‌ی سیستم‌ها</td>
+                <td dir="ltr">deployment-development</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </article>
+      <nav class="pager"><a class="prev" href="adr.html"><small>درس قبلی</small>تصمیم‌های معماری (ADR)</a><a
+          class="next" href="checklist.html"><small>درس بعدی</small>چک‌لیست و واژه‌نامه</a></nav>
+    </main>
+  </div>
+  <div class="lightbox" id="lightbox" hidden>
+    <div class="lb-bar">
+      <button type="button" data-act="in" title="بزرگ‌تر">+</button>
+      <button type="button" data-act="out" title="کوچک‌تر">−</button>
+      <button type="button" data-act="fit" title="اندازه‌ی صفحه">اندازه‌ی صفحه</button>
+      <a data-act="open" target="_blank">باز کردن در tab جدید</a>
+      <button type="button" data-act="close" title="بستن">بستن ✕</button>
+    </div>
+    <div class="lb-stage"><img alt=""></div>
+    <p class="lb-hint">برای بزرگ‌نمایی از چرخ ماوس و برای جابه‌جایی از کشیدن استفاده کنید.</p>
+  </div>
+  <script src="assets/js/site.js"></script>
+</body>
+
+</html>

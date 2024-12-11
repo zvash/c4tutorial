@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>سازمان‌دهی و ایمپورت فایل‌های DSL | راهنمای به‌کارگیری C4 Model</title>
+    <link rel="stylesheet" href="assets/css/site.css">
+    <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+</head>
+
+<body data-page="organizing">
+    <header class="topbar">
+        <button class="menu-toggle" type="button" aria-label="فهرست درس‌ها">☰</button>
+        <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt=""><span>آموزش عملی مدل
+                <bdi>C4</bdi></span></a>
+        <span class="brand-sub">طراحی سامانه مدیریت عملکرد و بهره‌گیری از <bdi>Structurizr DSL</bdi></span>
+    </header>
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <h4>مقدمه</h4>
+            <ol>
+                <li><a href="index.html"><span class="num">۰</span>شروع</a></li>
+                <li><a href="c4-basics.html"><span class="num">۱</span>مدل C4 چیست؟</a></li>
+                <li><a href="case-study.html"><span class="num">۲</span>مطالعه‌ی موردی</a></li>
+                <li><a href="structurizr.html"><span class="num">۳</span>آشنایی با Structurizr DSL</a></li>
+            </ol>
+            <h4>نمودارها</h4>
+            <ol>
+                <li><a href="landscape.html"><span class="num">۴</span>چشم‌انداز سیستم‌ها</a></li>
+                <li><a href="context.html"><span class="num">۵</span>System Context</a></li>
+                <li><a href="container.html"><span class="num">۶</span>کانتینر</a></li>
+                <li><a href="component.html"><span class="num">۷</span>کامپوننت</a></li>
+                <li><a href="code.html"><span class="num">۸</span>کد</a></li>
+                <li><a href="dynamic.html"><span class="num">۹</span>Dynamic</a></li>
+                <li><a href="deployment.html"><span class="num">۱۰</span>استقرار</a></li>
+            </ol>
+            <h4>ابزار و روش</h4>
+            <ol>
+                <li><a href="notation.html"><span class="num">۱۱</span>رنگ، شکل و راهنما</a></li>
+                <li><a href="organizing.html" class="active"><span class="num">۱۲</span>سازمان‌دهی و ایمپورت DSL</a>
+                </li>
+                <li><a href="adr.html"><span class="num">۱۳</span>تصمیم‌های معماری (ADR)</a></li>
+            </ol>
+            <h4>جمع‌بندی</h4>
+            <ol>
+                <li><a href="explorer.html"><span class="num">۱۴</span>نقشه‌ی کامل معماری</a></li>
+                <li><a href="checklist.html"><span class="num">۱۵</span>چک‌لیست و واژه‌نامه</a></li>
+                <li><a href="source.html"><span class="num">۱۶</span>فایل‌های workspace</a></li>
+            </ol>
+        </aside>
+        <main class="content">
+            <p class="kicker">ابزار و روش · درس ۱۲</p>
+            <h1>سازمان‌دهی و ایمپورت فایل‌های DSL</h1>
+            <nav class="toc">
+                <h4>در این درس</h4>
+                <ol>
+                    <li><a href="#s1">ساختار پوشه‌های workspace این دوره</a></li>
+                    <li><a href="#s2">دستور !include</a></li>
+                    <li><a href="#s3">مستندات و تصمیم‌ها: !docs و !adrs</a></li>
+                    <li><a href="#s4">کار چند تیم روی یک مدل: workspace extends</a></li>
+                    <li><a href="#s5">دستورهای مفید دیگر</a></li>
+                    <li><a href="#s6">ایمپورت workspace در ابزارهای دیگر</a></li>
+                </ol>
+            </nav>
+            <article class="lesson">
+                <p>یک workspace واقعی خیلی زود بزرگ می‌شود. workspace همین دوره بیش از سیصد خط است و اگر همه‌ی آن در یک
+                    فایل نوشته شود، پیدا کردن هر بخش و بازبینی تغییرات دشوار می‌شود. در این درس می‌بینیم چگونه یک
+                    workspace را به چند فایل تقسیم کنیم، چگونه فایل‌های دیگر را ایمپورت کنیم و چگونه چند تیم روی یک مدل
+                    مشترک کار کنند.</p>
+
+                <h2 id="s1">ساختار پوشه‌های workspace این دوره</h2>
+                <p>فایل‌های workspace این دوره بر اساس مسئولیت تقسیم شده‌اند. هر فایل فقط یک کار انجام می‌دهد و نام آن
+                    همان کار را توضیح می‌دهد. ساختار پوشه‌ها را در زیر می‌بینید.</p>
+                <figure class="code">
+                    <div class="code-title" dir="ltr"><span>pms-c4-workspace/</span><button class="copy" type="button"
+                            title="کپی">کپی</button></div>
+                    <pre dir="ltr" class="lang-text"><code>workspace.dsl                       entry point: !include for everything else
+workspace.json                      saved layout of the views (written by Structurizr Lite)
+model/
+    people.dsl                      people
+    systems.dsl                     software systems and groups
+    pms.dsl                         containers and components of PMS
+    fc.dsl                          containers of FC
+    relationships-systems.dsl       system level relationships
+    relationships-containers.dsl    container level relationships
+    relationships-components.dsl    component level relationships
+    deployment-production.dsl       production environment
+    deployment-development.dsl      development environment
+views/
+    landscape.dsl  context.dsl  containers.dsl  components.dsl
+    dynamic.dsl  deployment.dsl  styles.dsl
+icons/                              SVG icons used by the styles
+docs/                               Markdown documentation (!docs)
+adrs/                               architecture decision records (!adrs)
+code/                               source of the code level diagram (Mermaid)
+examples/system-catalog/            example of &quot;workspace extends&quot;</code></pre>
+                </figure>
+
+                <h2 id="s2">دستور !include</h2>
+                <p>دستور <code>!include</code> محتوای یک فایل دیگر را دقیقاً در همان نقطه‌ای که دستور نوشته شده است قرار
+                    می‌دهد. می‌توان این دستور را در هر جای فایل، حتی داخل بلوک یک سیستم نرم‌افزاری، به کار برد. در فایل
+                    <bdi>model/systems.dsl</bdi> از همین ویژگی استفاده کرده‌ایم تا کانتینرهای PMS از فایل جداگانه‌ای
+                    خوانده شوند.
+                </p>
+                <figure class="code">
+                    <div class="code-title" dir="ltr"><span>model/systems.dsl</span><button class="copy" type="button"
+                            title="کپی">کپی</button></div>
+                    <pre dir="ltr" class="lang-dsl"><code><span class="id">pms</span> = <span class="k">softwareSystem</span> <span class="s">&quot;Performance Management System&quot;</span> <span class="s">&quot;Records operator performance per task and shift, calculates fair scores, shows live stats, history, leaderboards and leagues, and feeds incentive calculation.&quot;</span> <span class="b">{</span>
+    <span class="k">tags</span> <span class="s">&quot;PMS Team&quot;</span> <span class="s">&quot;PMS System&quot;</span> <span class="s">&quot;New System&quot;</span>
+    <span class="k">properties</span> <span class="b">{</span>
+        <span class="s">&quot;Owner&quot;</span> <span class="s">&quot;PMS team&quot;</span>
+        <span class="s">&quot;Repository&quot;</span> <span class="s">&quot;pms (single repository, Java 21 + Spring Boot 3)&quot;</span>
+    <span class="b">}</span>
+
+    <span class="c">// Containers and components of PMS live in their own file.</span>
+    <span class="d">!include</span> <span class="id">pms.dsl</span>
+<span class="b">}</span></code></pre>
+                </figure>
+                <p>چند قاعده را هنگام استفاده از <code>!include</code> باید به خاطر داشته باشیم. اول این‌که مسیر فایل
+                    نسبت به فایلی که دستور در آن نوشته شده است سنجیده می‌شود و نه نسبت به فایل اصلی. به همین دلیل در
+                    فایل <bdi>model/systems.dsl</bdi> نوشته‌ایم <code>!include pms.dsl</code> و نه
+                    <code>!include model/pms.dsl</code>. دوم این‌که می‌توان به جای یک فایل، یک پوشه را ایمپورت کرد تا
+                    همه‌ی فایل‌های آن به ترتیب الفبایی خوانده شوند. سوم این‌که نشانی یک فایل اینترنتی (<bdi>https</bdi>)
+                    هم پذیرفته می‌شود، اما این کار workspace را به شبکه وابسته می‌کند. چهارم این‌که به دلایل امنیتی برخی
+                    ابزارها فقط اجازه‌ی ایمپورت فایل‌هایی را می‌دهند که درون پوشه‌ی workspace قرار دارند.
+                </p>
+                <p>ترتیب ایمپورت هم اهمیت دارد. هر شناسه باید پیش از استفاده تعریف شده باشد. به همین دلیل در فایل اصلی
+                    ابتدا افراد و سیستم‌ها، سپس ارتباط‌ها و در پایان محیط‌های استقرار را ایمپورت کرده‌ایم. همان‌طور که
+                    در درس <a href="container.html">نمودار کانتینر</a> دیدیم، ترتیب ارتباط‌ها از سطح سیستم به سطح
+                    کامپوننت هم بر ارتباط‌های ضمنی اثر دارد.</p>
+
+                <h2 id="s3">مستندات و تصمیم‌ها: !docs و !adrs</h2>
+                <p>یک workspace فقط برای نمودار نیست. دستور <code>!docs</code> فایل‌های Markdown یک پوشه را به عنوان
+                    مستندات بلند workspace ایمپورت می‌کند و دستور <code>!adrs</code> تصمیم‌های معماری را از یک پوشه
+                    می‌خواند. Structurizr در حالت پیش‌فرض قالب ابزار <bdi>adr-tools</bdi> را می‌شناسد و قالب‌های دیگری
+                    مانند MADR و Log4brains را هم پشتیبانی می‌کند.</p>
+                <figure class="code">
+                    <div class="code-title" dir="ltr"><span>workspace.dsl (excerpt)</span><button class="copy"
+                            type="button" title="کپی">کپی</button></div>
+                    <pre dir="ltr" class="lang-dsl"><code><span class="k">workspace</span> <span class="s">&quot;Performance Management System&quot;</span> <span class="s">&quot;...&quot;</span> <span class="b">{</span>
+    <span class="d">!identifiers</span> <span class="id">hierarchical</span>
+
+    <span class="c">// Long-form documentation (Markdown) and architecture decision records</span>
+    <span class="d">!docs</span> <span class="id">docs</span>
+    <span class="d">!adrs</span> <span class="id">adrs</span>
+    ...
+<span class="b">}</span></code></pre>
+                </figure>
+                <p>در مستندات Markdown می‌توان نمودارهای همین workspace را با عبارت <code>![](embed:pms-context)</code>
+                    جاسازی کرد. به این ترتیب متن و نمودار همیشه با هم هماهنگ‌اند و اگر مدل تغییر کند، نمودار داخل
+                    مستندات هم به‌روز می‌شود.</p>
+                <figure class="code">
+                    <div class="code-title" dir="ltr"><span>docs/01-overview.md (excerpt)</span><button class="copy"
+                            type="button" title="کپی">کپی</button></div>
+                    <pre dir="ltr" class="lang-markdown"><code><span class="k">## Overview</span>
+
+The Performance Management System (PMS) records the performance of every warehouse
+operator per task and per shift, turns it into a fair score, and makes it visible.
+
+![](embed:pms-context)</code></pre>
+                </figure>
+
+                <h2 id="s4">کار چند تیم روی یک مدل: workspace extends</h2>
+                <p>در سازمانی که چند تیم دارد، معمولاً یک تیم معماری فهرست سیستم‌ها و ارتباط‌های میان آن‌ها را نگهداری
+                    می‌کند و هر تیم جزئیات سیستم خودش را. به این الگو <strong>کاتالوگ سیستم‌ها</strong> (System Catalog)
+                    گفته می‌شود. Structurizr برای پیاده‌سازی این الگو دستور <code>workspace extends</code> را دارد. با
+                    این دستور یک workspace همه‌ی المانها، ارتباط‌ها و نماهای یک workspace دیگر را به ارث می‌برد و
+                    می‌تواند چیزهای تازه‌ای به آن اضافه کند.</p>
+                <p>برای نمونه فرض کنیم تیم معماری فایل زیر را به عنوان کاتالوگ مشترک نگهداری می‌کند. این فایل فقط افراد،
+                    سیستم‌ها و ارتباط‌های سطح سیستم را دارد.</p>
+                <figure class="code">
+                    <div class="code-title" dir="ltr"><span>examples/system-catalog/catalog/workspace.dsl</span><button
+                            class="copy" type="button" title="کپی">کپی</button></div>
+                    <pre dir="ltr" class="lang-dsl"><code><span class="c">// Shared system catalog: one workspace for the whole organisation.</span>
+<span class="c">// It only contains people, software systems and the relationships between them.</span>
+<span class="k">workspace</span> <span class="s">&quot;Fulfillment Operations - system catalog&quot;</span> <span class="s">&quot;Organisation-wide model, maintained by the architecture team.&quot;</span> <span class="b">{</span>
+
+    <span class="d">!identifiers</span> <span class="id">hierarchical</span>
+
+    <span class="k">model</span> <span class="b">{</span>
+        <span class="id">operator</span> = <span class="k">person</span> <span class="s">&quot;Warehouse Operator&quot;</span> <span class="s">&quot;Performs warehouse tasks with handheld scanners.&quot;</span>
+
+        <span class="id">pms</span> = <span class="k">softwareSystem</span> <span class="s">&quot;Performance Management System&quot;</span> <span class="s">&quot;Records and rewards operator performance.&quot;</span>
+        <span class="id">fc</span> = <span class="k">softwareSystem</span> <span class="s">&quot;Fulfillment Center System (FC)&quot;</span> <span class="s">&quot;Runs warehouse operations.&quot;</span>
+
+        <span class="id">operator</span> <span class="a">-&gt;</span> <span class="id">fc</span> <span class="s">&quot;Performs warehouse tasks with handheld scanners in&quot;</span>
+        <span class="id">operator</span> <span class="a">-&gt;</span> <span class="id">pms</span> <span class="s">&quot;Views live stats and performance history in&quot;</span>
+        <span class="id">pms</span> <span class="a">-&gt;</span> <span class="id">fc</span> <span class="s">&quot;Consumes operator activity events and reads KPI configuration from&quot;</span> <span class="s">&quot;Kafka, JSON/HTTPS&quot;</span>
+    <span class="b">}</span>
+
+    <span class="k">views</span> <span class="b">{</span>
+        <span class="k">systemLandscape</span> <span class="s">&quot;landscape&quot;</span> <span class="b">{</span>
+            <span class="k">include</span> *
+            <span class="k">autoLayout</span> <span class="id">lr</span>
+        <span class="b">}</span>
+    <span class="b">}</span>
+<span class="b">}</span></code></pre>
+                </figure>
+                <p>تیم PMS workspace خودش را از روی کاتالوگ می‌سازد. دستور <code>!element</code> یک المان را که در
+                    workspace پایه تعریف شده است دوباره باز می‌کند تا بتوان کانتینرها را داخل آن تعریف کرد. این دو فایل
+                    در پوشه‌ی <bdi>examples/system-catalog</bdi> قرار دارند و با Structurizr Lite آزموده شده‌اند.</p>
+                <figure class="code">
+                    <div class="code-title" dir="ltr"><span>examples/system-catalog/pms/workspace.dsl</span><button
+                            class="copy" type="button" title="کپی">کپی</button></div>
+                    <pre dir="ltr" class="lang-dsl"><code><span class="c">// Team workspace: extends the shared catalog and adds the internals of PMS only.</span>
+<span class="k">workspace</span> <span class="k">extends</span> ../<span class="id">catalog</span>/<span class="id">workspace.dsl</span> <span class="b">{</span>
+
+    <span class="k">model</span> <span class="b">{</span>
+        <span class="c">// !element re-opens an element that was defined in the extended workspace</span>
+        <span class="d">!element</span> <span class="id">pms</span> <span class="b">{</span>
+            <span class="id">api</span> = <span class="k">container</span> <span class="s">&quot;PMS API&quot;</span> <span class="s">&quot;Serves performance data.&quot;</span> <span class="s">&quot;Java 21, Spring Boot 3&quot;</span>
+            <span class="id">worker</span> = <span class="k">container</span> <span class="s">&quot;PMS Worker&quot;</span> <span class="s">&quot;Consumes activity events and calculates scores.&quot;</span> <span class="s">&quot;Java 21, Spring Boot 3&quot;</span>
+            <span class="id">db</span> = <span class="k">container</span> <span class="s">&quot;PMS Database&quot;</span> <span class="s">&quot;System of record.&quot;</span> <span class="s">&quot;MySQL 8&quot;</span> <span class="b">{</span>
+                <span class="k">tags</span> <span class="s">&quot;Database&quot;</span>
+            <span class="b">}</span>
+        <span class="b">}</span>
+
+        <span class="id">operator</span> <span class="a">-&gt;</span> <span class="id">pms.api</span> <span class="s">&quot;Views performance using&quot;</span> <span class="s">&quot;JSON/HTTPS&quot;</span>
+        <span class="id">pms.worker</span> <span class="a">-&gt;</span> <span class="id">fc</span> <span class="s">&quot;Consumes operator activity events from&quot;</span> <span class="s">&quot;Kafka&quot;</span>
+        <span class="id">pms.api</span> <span class="a">-&gt;</span> <span class="id">pms.db</span> <span class="s">&quot;Reads from and writes to&quot;</span> <span class="s">&quot;SQL/JDBC&quot;</span>
+        <span class="id">pms.worker</span> <span class="a">-&gt;</span> <span class="id">pms.db</span> <span class="s">&quot;Reads from and writes to&quot;</span> <span class="s">&quot;SQL/JDBC&quot;</span>
+    <span class="b">}</span>
+
+    <span class="k">views</span> <span class="b">{</span>
+        <span class="k">container</span> <span class="id">pms</span> <span class="s">&quot;pms-containers&quot;</span> <span class="b">{</span>
+            <span class="k">include</span> *
+            <span class="k">autoLayout</span> <span class="id">lr</span>
+        <span class="b">}</span>
+    <span class="b">}</span>
+<span class="b">}</span></code></pre>
+                </figure>
+                <p>مزیت این روش آن است که اگر تیم معماری نام یا توضیح یک سیستم را در کاتالوگ اصلاح کند، workspace همه‌ی
+                    تیم‌ها به‌روز می‌شود و هیچ تیمی مجبور نیست کانتینرهای سیستم تیم دیگر را در مدل خودش تعریف کند. در
+                    workspace آموزشی این دوره برای سادگی همه چیز را در یک workspace نگه داشته‌ایم و کانتینرهای FC را هم
+                    مدل کرده‌ایم، اما در یک سازمان واقعی روش کاتالوگ پیشنهاد می‌شود.</p>
+
+                <h2 id="s5">دستورهای مفید دیگر</h2>
+                <p>جدول زیر چند دستور دیگر را که در سازمان‌دهی workspace‌های بزرگ به کار می‌آیند خلاصه می‌کند.</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>دستور</th>
+                                <th>کاربرد</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td dir="ltr"><code>!identifiers hierarchical</code></td>
+                                <td>شناسه‌ی هر المان را با شناسه‌ی والدش ترکیب می‌کند تا شناسه‌های تکراری مشکلی ایجاد
+                                    نکنند.</td>
+                            </tr>
+                            <tr>
+                                <td dir="ltr"><code>!element</code></td>
+                                <td>یک المان موجود را برای افزودن فرزند، برچسب یا ویژگی دوباره باز می‌کند.</td>
+                            </tr>
+                            <tr>
+                                <td dir="ltr"><code>!relationship</code></td>
+                                <td>یک ارتباط موجود را که شناسه دارد برای تغییر دوباره باز می‌کند.</td>
+                            </tr>
+                            <tr>
+                                <td dir="ltr"><code>!const</code></td>
+                                <td>یک ثابت متنی تعریف می‌کند که با <code>${NAME}</code> در فایل‌ها جایگزین می‌شود.</td>
+                            </tr>
+                            <tr>
+                                <td dir="ltr"><code>!impliedRelationships</code></td>
+                                <td>شیوه‌ی ساخت ارتباط‌های ضمنی را تغییر می‌دهد یا آن را خاموش می‌کند.</td>
+                            </tr>
+                            <tr>
+                                <td dir="ltr"><code>!docs</code> و <code>!adrs</code></td>
+                                <td>مستندات Markdown و تصمیم‌های معماری را ایمپورت می‌کنند.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2 id="s6">ایمپورت workspace در ابزارهای دیگر</h2>
+                <p>فایل <bdi>DSL</bdi> فقط مخصوص ابزارهای Structurizr نیست. با دستور <code>export</code> ابزار
+                    Structurizr CLI می‌توان workspace را به قالب‌های PlantUML، Mermaid، DOT و JSON تبدیل کرد و نمودارها
+                    را در ابزارهای مستندسازی دیگر نمایش داد. برخی ابزارهای مدل‌سازی تجاری مانند IcePanel هم می‌توانند
+                    workspace نوشته‌شده با <bdi>Structurizr DSL</bdi> را ایمپورت کنند و المانها، ارتباط‌ها و نماهای آن
+                    را
+                    به مدل خودشان تبدیل کنند. در هنگام ایمپورت معمولاً مدل و ارتباط‌ها به‌خوبی منتقل می‌شوند، اما سبک‌ها
+                    و چیدمان دستی ممکن است نیاز به تنظیم دوباره داشته باشند.</p>
+                <div class="box info">
+                    <h4>فایل workspace.json را هم نگه دارید</h4>
+                    <p>چیدمان دستی نماها در فایل <bdi>workspace.json</bdi> ذخیره می‌شود و فایل <bdi>DSL</bdi> چیزی
+                        درباره‌ی آن نمی‌داند. اگر این فایل را در مخزن Git نگه ندارید، هر کس workspace را باز کند چیدمان
+                        را از دست می‌دهد. Structurizr هنگام ادغام چیدمان، المانها را با نام کامل آن‌ها پیدا می‌کند، پس
+                        تغییر نام یک المان چیدمان آن را از بین می‌برد.</p>
+                </div>
+
+            </article>
+            <nav class="pager"><a class="prev" href="notation.html"><small>درس قبلی</small>رنگ، شکل و راهنما</a><a
+                    class="next" href="adr.html"><small>درس بعدی</small>تصمیم‌های معماری (ADR)</a></nav>
+        </main>
+    </div>
+    <div class="lightbox" id="lightbox" hidden>
+        <div class="lb-bar">
+            <button type="button" data-act="in" title="بزرگ‌تر">+</button>
+            <button type="button" data-act="out" title="کوچک‌تر">−</button>
+            <button type="button" data-act="fit" title="اندازه‌ی صفحه">اندازه‌ی صفحه</button>
+            <a data-act="open" target="_blank">باز کردن در tab جدید</a>
+            <button type="button" data-act="close" title="بستن">بستن ✕</button>
+        </div>
+        <div class="lb-stage"><img alt=""></div>
+        <p class="lb-hint">برای بزرگ‌نمایی از چرخ ماوس و برای جابه‌جایی از کشیدن استفاده کنید.</p>
+    </div>
+    <script src="assets/js/site.js"></script>
+</body>
+
+</html>

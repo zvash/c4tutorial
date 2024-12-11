@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>راهنمای به‌کارگیری C4 Model | راهنمای به‌کارگیری C4 Model</title>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+</head>
+
+<body data-page="index">
+  <header class="topbar">
+    <button class="menu-toggle" type="button" aria-label="فهرست درس‌ها">☰</button>
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt=""><span>راهنمای به‌کارگیری
+        <bdi>C4 Model</bdi></span></a>
+    <span class="brand-sub">طراحی سامانه مدیریت عملکرد و بهره‌گیری از <bdi>Structurizr DSL</bdi></span>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <h4>مقدمه</h4>
+      <ol>
+        <li><a href="index.html" class="active"><span class="num">۰</span>شروع</a></li>
+        <li><a href="c4-basics.html"><span class="num">۱</span>مدل C4 چیست؟</a></li>
+        <li><a href="case-study.html"><span class="num">۲</span>مطالعه‌ی موردی</a></li>
+        <li><a href="structurizr.html"><span class="num">۳</span>آشنایی با Structurizr DSL</a></li>
+      </ol>
+      <h4>نمودارها</h4>
+      <ol>
+        <li><a href="landscape.html"><span class="num">۴</span>چشم‌انداز سیستم‌ها</a></li>
+        <li><a href="context.html"><span class="num">۵</span>System Context</a></li>
+        <li><a href="container.html"><span class="num">۶</span>کانتینر</a></li>
+        <li><a href="component.html"><span class="num">۷</span>کامپوننت</a></li>
+        <li><a href="code.html"><span class="num">۸</span>کد</a></li>
+        <li><a href="dynamic.html"><span class="num">۹</span>Dynamic</a></li>
+        <li><a href="deployment.html"><span class="num">۱۰</span>استقرار</a></li>
+      </ol>
+      <h4>ابزار و روش</h4>
+      <ol>
+        <li><a href="notation.html"><span class="num">۱۱</span>رنگ، شکل و راهنما</a></li>
+        <li><a href="organizing.html"><span class="num">۱۲</span>سازمان‌دهی و ایمپورت DSL</a></li>
+        <li><a href="adr.html"><span class="num">۱۳</span>تصمیم‌های معماری (ADR)</a></li>
+      </ol>
+      <h4>جمع‌بندی</h4>
+      <ol>
+        <li><a href="explorer.html"><span class="num">۱۴</span>نقشه‌ی کامل معماری</a></li>
+        <li><a href="checklist.html"><span class="num">۱۵</span>چک‌لیست و واژه‌نامه</a></li>
+        <li><a href="source.html"><span class="num">۱۶</span>فایل‌های workspace</a></li>
+      </ol>
+    </aside>
+    <main class="content">
+
+      <h1>راهنمای به‌کارگیری C4 Model</h1>
+
+      <article class="lesson">
+        <div class="hero">
+          <p>در این دوره، مدل <bdi>C4</bdi> را با طراحی معماری یک محصول واقعی یاد می‌گیریم. از نمای کلی سیستم‌های یک
+            سازمان شروع می‌کنیم، قدم‌به‌قدم به درون سامانه‌ی مدیریت عملکرد zoom می‌کنیم و برای هر نمودار، فایل
+            <bdi>Structurizr DSL</bdi> آن را می‌نویسیم.
+          </p>
+          <a class="btn" href="c4-basics.html">شروع از درس اول</a>
+          <a class="btn ghost" href="explorer.html">دیدن نقشه‌ی کامل معماری</a>
+        </div>
+
+        <h2 id="s1">این دوره برای چه کسانی است؟</h2>
+        <p>مخاطب این دوره توسعه‌دهندگان، معماران نرم‌افزار، مدیران فنی و مدیران محصولی هستند که می‌خواهند معماری یک
+          سیستم نرم‌افزاری را به شکلی روشن، یکدست و قابل نگهداری مستند کنند. برای استفاده از این دوره به دانش عمومی
+          درباره‌ی وب‌سرویس‌ها، پایگاه داده و صف پیام نیاز داریم، اما آشنایی قبلی با مدل <bdi>C4</bdi> یا ابزار
+          <bdi>Structurizr</bdi> لازم نیست.
+        </p>
+        <p>روش کار در همه‌ی درس‌ها یکسان است. ابتدا مفهوم هر نمودار را مطابق تعریف رسمی مدل <bdi>C4</bdi> توضیح می‌دهیم،
+          سپس همان نمودار را برای مطالعه‌ی موردی دوره طراحی می‌کنیم و در پایان، کد <bdi>DSL</bdi> و تصمیم‌هایی را که پشت
+          آن طراحی بوده‌اند بررسی می‌کنیم. به این ترتیب در پایان دوره یک معماری کامل در اختیار داریم که می‌توان آن را از
+          zoom level های مختلف دید.</p>
+
+        <h2 id="s2">مطالعه‌ی موردی این دوره</h2>
+        <p>محصولی که در این دوره طراحی می‌کنیم <strong>سامانه‌ی مدیریت عملکرد</strong> (Performance Management System یا
+          به اختصار PMS) است. این سامانه عملکرد کارکنان انبارهای یک شرکت توزیع کالا را در هر کار و هر شیفت ثبت می‌کند،
+          برای هر فرد امتیازی منصفانه حساب می‌کند و نتیجه را در قالب آمار لحظه‌ای، تاریخچه‌ی عملکرد، جدول رده‌بندی شیفت
+          و لیگ‌های دوهفته‌ای به خود کارکنان و مدیرانشان نشان می‌دهد. داده‌های فعالیت کارکنان از سیستم دیگری به نام FC
+          می‌آید و پرداخت پاداش هم بر عهده‌ی سیستم دیگری است. همین ارتباط‌ها باعث می‌شوند این مطالعه‌ی موردی برای
+          یادگرفتن همه‌ی نمودارهای مدل <bdi>C4</bdi> مناسب باشد. جزئیات کامل آن در درس <a
+            href="case-study.html">مطالعه‌ی موردی</a> آمده است.</p>
+
+        <h2 id="s3">نقشه‌ی راه دوره</h2>
+        <p>درس‌های دوره در چهار بخش مرتب شده‌اند. پیشنهاد می‌کنیم درس‌ها را به همین ترتیب بخوانید، چون هر درس از مدلی
+          استفاده می‌کند که در درس‌های قبلی ساخته شده است.</p>
+        <div class="cards">
+          <a class="card" href="c4-basics.html"><span class="tag">مقدمه</span>
+            <h3>مدل C4 چیست؟</h3>
+            <p>مفاهیم پایه، سطح‌های انتزاع و انواع نمودار.</p>
+          </a>
+          <a class="card" href="case-study.html"><span class="tag">مقدمه</span>
+            <h3>مطالعه‌ی موردی</h3>
+            <p>نیازمندی‌ها، کاربران و سیستم‌های اطراف PMS.</p>
+          </a>
+          <a class="card" href="structurizr.html"><span class="tag">مقدمه</span>
+            <h3>Structurizr DSL</h3>
+            <p>مدل‌سازی با کد، ساختار workspace و ابزارها.</p>
+          </a>
+          <a class="card" href="landscape.html"><span class="tag">نمودارها</span>
+            <h3>چشم‌انداز و زمینه</h3>
+            <p>سطح اول: سیستم‌ها، افراد و ارتباط‌هایشان.</p>
+          </a>
+          <a class="card" href="container.html"><span class="tag">نمودارها</span>
+            <h3>کانتینر و کامپوننت</h3>
+            <p>سطح دوم و سوم: اپلیکیشن‌ها، داده‌ها و ماژول‌ها.</p>
+          </a>
+          <a class="card" href="code.html"><span class="tag">نمودارها</span>
+            <h3>کد، Dynamic و استقرار</h3>
+            <p>جزئیات کد، رفتار در زمان اجرا و زیرساخت.</p>
+          </a>
+          <a class="card" href="notation.html"><span class="tag">ابزار و روش</span>
+            <h3>نشانه‌گذاری و ایمپورت</h3>
+            <p>رنگ، آیکون، راهنما و سازمان‌دهی فایل‌ها.</p>
+          </a>
+          <a class="card" href="adr.html"><span class="tag">ابزار و روش</span>
+            <h3>تصمیم‌های معماری</h3>
+            <p>ثبت دلیل تصمیم‌ها در کنار نمودارها.</p>
+          </a>
+          <a class="card" href="explorer.html"><span class="tag">جمع‌بندی</span>
+            <h3>نقشه‌ی کامل معماری</h3>
+            <p>همه‌ی نمودارها در یک صفحه، از بالا تا پایین.</p>
+          </a>
+        </div>
+
+        <h2 id="s4">چه چیزهایی در اختیار دارید؟</h2>
+        <p>همه‌ی نمودارهای این دوره از یک مدل واحد ساخته شده‌اند که با <bdi>Structurizr DSL</bdi> نوشته شده است.
+          فایل‌های این مدل را می‌توان در درس <a href="source.html">فایل‌های workspace</a> دید یا به صورت یک فایل فشرده
+          دانلود کرد و با ابزار <bdi>Structurizr Lite</bdi> باز کرد. هر نمودار هم با دو قالب <bdi>SVG</bdi> و
+          <bdi>PNG</bdi> قابل دانلود است و با کلیک روی آن در اندازه‌ی بزرگ نمایش داده می‌شود. متن نمودارها و توضیح‌های
+          داخل فایل‌های <bdi>DSL</bdi> به زبان انگلیسی نوشته شده‌اند تا مستقیماً در پروژه‌های واقعی قابل استفاده باشند.
+        </p>
+        <div class="box assume">
+          <h4>درباره‌ی دقت طراحی</h4>
+          <p>هدف این دوره آموزش مدل <bdi>C4</bdi> است. به همین دلیل هر جا اطلاعات لازم برای طراحی کامل نبوده است،
+            فرض‌های منطقی کرده‌ایم و آن‌ها را در متن درس‌ها مشخص کرده‌ایم. این طراحی برای یادگیری ساخته شده است و قرار
+            نیست بدون بازبینی به محیط عملیاتی برود.</p>
+        </div>
+
+      </article>
+      <nav class="pager"><span></span><a class="next" href="c4-basics.html"><small>درس بعدی</small>مدل C4 چیست؟</a>
+      </nav>
+    </main>
+  </div>
+  <div class="lightbox" id="lightbox" hidden>
+    <div class="lb-bar">
+      <button type="button" data-act="in" title="بزرگ‌تر">+</button>
+      <button type="button" data-act="out" title="کوچک‌تر">−</button>
+      <button type="button" data-act="fit" title="اندازه‌ی صفحه">اندازه‌ی صفحه</button>
+      <a data-act="open" target="_blank">باز کردن در tab جدید</a>
+      <button type="button" data-act="close" title="بستن">بستن ✕</button>
+    </div>
+    <div class="lb-stage"><img alt=""></div>
+    <p class="lb-hint">برای بزرگ‌نمایی از چرخ ماوس و برای جابه‌جایی از کشیدن استفاده کنید.</p>
+  </div>
+  <script src="assets/js/site.js"></script>
+</body>
+
+</html>

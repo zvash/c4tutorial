@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>نمودار چشم‌انداز سیستم‌ها | راهنمای به‌کارگیری C4 Model</title>
+    <link rel="stylesheet" href="assets/css/site.css">
+    <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+</head>
+
+<body data-page="landscape">
+    <header class="topbar">
+        <button class="menu-toggle" type="button" aria-label="فهرست درس‌ها">☰</button>
+        <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt=""><span>آموزش عملی مدل
+                <bdi>C4</bdi></span></a>
+        <span class="brand-sub">طراحی سامانه مدیریت عملکرد و بهره‌گیری از <bdi>Structurizr DSL</bdi></span>
+    </header>
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <h4>مقدمه</h4>
+            <ol>
+                <li><a href="index.html"><span class="num">۰</span>شروع</a></li>
+                <li><a href="c4-basics.html"><span class="num">۱</span>مدل C4 چیست؟</a></li>
+                <li><a href="case-study.html"><span class="num">۲</span>مطالعه‌ی موردی</a></li>
+                <li><a href="structurizr.html"><span class="num">۳</span>آشنایی با Structurizr DSL</a></li>
+            </ol>
+            <h4>نمودارها</h4>
+            <ol>
+                <li><a href="landscape.html" class="active"><span class="num">۴</span>چشم‌انداز سیستم‌ها</a></li>
+                <li><a href="context.html"><span class="num">۵</span>System Context</a></li>
+                <li><a href="container.html"><span class="num">۶</span>کانتینر</a></li>
+                <li><a href="component.html"><span class="num">۷</span>کامپوننت</a></li>
+                <li><a href="code.html"><span class="num">۸</span>کد</a></li>
+                <li><a href="dynamic.html"><span class="num">۹</span>Dynamic</a></li>
+                <li><a href="deployment.html"><span class="num">۱۰</span>استقرار</a></li>
+            </ol>
+            <h4>ابزار و روش</h4>
+            <ol>
+                <li><a href="notation.html"><span class="num">۱۱</span>رنگ، شکل و راهنما</a></li>
+                <li><a href="organizing.html"><span class="num">۱۲</span>سازمان‌دهی و ایمپورت DSL</a></li>
+                <li><a href="adr.html"><span class="num">۱۳</span>تصمیم‌های معماری (ADR)</a></li>
+            </ol>
+            <h4>جمع‌بندی</h4>
+            <ol>
+                <li><a href="explorer.html"><span class="num">۱۴</span>نقشه‌ی کامل معماری</a></li>
+                <li><a href="checklist.html"><span class="num">۱۵</span>چک‌لیست و واژه‌نامه</a></li>
+                <li><a href="source.html"><span class="num">۱۶</span>فایل‌های workspace</a></li>
+            </ol>
+        </aside>
+        <main class="content">
+            <p class="kicker">نمودارها · درس ۴</p>
+            <h1>نمودار چشم‌انداز سیستم‌ها</h1>
+            <nav class="toc">
+                <h4>در این درس</h4>
+                <ol>
+                    <li><a href="#s1">تعریف نمودار چشم‌انداز سیستم‌ها</a></li>
+                    <li><a href="#s2">مرحله‌ی ۱: تعریف افراد</a></li>
+                    <li><a href="#s3">مرحله‌ی ۲: تعریف سیستم‌ها و گروه‌ها</a></li>
+                    <li><a href="#s4">مرحله‌ی ۳: تعریف ارتباط‌ها</a></li>
+                    <li><a href="#s5">مرحله‌ی ۴: تعریف نما</a></li>
+                </ol>
+            </nav>
+            <article class="lesson">
+                <p>اولین نموداری که می‌کشیم بالاترین ارتفاع را دارد. در این نمودار هنوز وارد هیچ سیستمی نمی‌شویم و فقط
+                    می‌خواهیم بدانیم در حوزه‌ی عملیات انبار چه افرادی و چه سیستم‌هایی وجود دارند و چه ارتباطی با هم
+                    دارند.</p>
+
+                <h2 id="s1">تعریف نمودار چشم‌انداز سیستم‌ها</h2>
+                <p>به نموداری که سیستم‌های نرم‌افزاری و افراد یک دامنه‌ی مشخص، مانند یک سازمان، یک واحد یا یک حوزه‌ی
+                    کسب‌وکار را نشان می‌دهد، <strong>نمودار چشم‌انداز سیستم‌ها</strong> (System Landscape Diagram) گفته
+                    می‌شود. این نمودار در واقع یک نمودار زمینه است که روی هیچ سیستم خاصی متمرکز نیست. هر سیستمی که در
+                    این نمودار دیده می‌شود، می‌تواند نمودار زمینه، کانتینر و کامپوننت مخصوص به خودش را داشته باشد.</p>
+                <p>دامنه‌ی این نمودار یک سازمان یا بخشی از آن است و المان‌های اصلی آن افراد و سیستم‌های نرم‌افزاری
+                    هستند.
+                    مخاطب آن همه‌ی ذی‌نفعان فنی و غیرفنی داخل و بیرون تیم‌ها هستند. مدل <bdi>C4</bdi> کشیدن این نمودار
+                    را به‌ویژه برای سازمان‌های بزرگ توصیه می‌کند، چون نقطه‌ی اتصال مستندات تیم‌ها به معماری سازمانی است.
+                </p>
+
+                <h2 id="s2">مرحله‌ی ۱: تعریف افراد</h2>
+                <p>ابتدا افراد را تعریف می‌کنیم. برای هر شخص یک نام و یک توضیح کوتاه می‌نویسیم که بگوید این شخص کیست و
+                    چه نیازی دارد. برچسب‌ها (Tags) را هم برای دسته‌بندی‌های بعدی اضافه می‌کنیم.</p>
+                <figure class="code">
+                    <div class="code-title" dir="ltr"><span>model/people.dsl</span><button class="copy" type="button"
+                            title="کپی">کپی</button></div>
+                    <pre dir="ltr" class="lang-dsl"><code><span class="id">operator</span> = <span class="k">person</span> <span class="s">&quot;Warehouse Operator&quot;</span> <span class="s">&quot;Receives, checks, stows, picks, sorts and packs items with a handheld scanner. Wants to see live, historical and competitive performance.&quot;</span> <span class="b">{</span>
+    <span class="k">tags</span> <span class="s">&quot;Operations Staff&quot;</span>
+<span class="b">}</span>
+<span class="id">supervisor</span> = <span class="k">person</span> <span class="s">&quot;Shift Supervisor&quot;</span> <span class="s">&quot;Leads a team during a shift. Sets minimum KPI targets, registers other work and follows team performance.&quot;</span> <span class="b">{</span>
+    <span class="k">tags</span> <span class="s">&quot;Operations Staff&quot;</span>
+<span class="b">}</span>
+<span class="id">agent</span> = <span class="k">person</span> <span class="s">&quot;Operations Agent&quot;</span> <span class="s">&quot;Back-office operations staff who register other work (tasks without system logs) for operators.&quot;</span> <span class="b">{</span>
+    <span class="k">tags</span> <span class="s">&quot;Operations Staff&quot;</span>
+<span class="b">}</span>
+<span class="id">manager</span> = <span class="k">person</span> <span class="s">&quot;Warehouse Manager&quot;</span> <span class="s">&quot;Approves or rejects other work, monitors teams and configures scoring parameters for a warehouse.&quot;</span> <span class="b">{</span>
+    <span class="k">tags</span> <span class="s">&quot;Operations Staff&quot;</span>
+<span class="b">}</span>
+<span class="id">planner</span> = <span class="k">person</span> <span class="s">&quot;Planning Analyst&quot;</span> <span class="s">&quot;Long-term planning team. Plans headcount, incentive budget and the payout calendar.&quot;</span> <span class="b">{</span>
+    <span class="k">tags</span> <span class="s">&quot;Head Office&quot;</span>
+<span class="b">}</span></code></pre>
+                </figure>
+                <p>باید توجه داشته باشیم که نام هر شخص یک <strong>نقش</strong> است و نه نام یک فرد واقعی. اگر نقش‌ها
+                    نیاز یکسانی داشته باشند، می‌توان آن‌ها را در یک شخص ادغام کرد. ما ایجنت عملیات و سرپرست شیفت را جدا
+                    نگه داشته‌ایم، چون دسترسی‌های آن‌ها متفاوت است و این تفاوت در طراحی اثر دارد.</p>
+
+                <h2 id="s3">مرحله‌ی ۲: تعریف سیستم‌ها و گروه‌ها</h2>
+                <p>سپس سیستم‌های نرم‌افزاری را تعریف می‌کنیم. پرسش اصلی در این مرحله این است که مرز هر سیستم کجاست.
+                    همان‌طور که در درس <a href="c4-basics.html">مدل C4 چیست؟</a> گفته شد، مرز یک سیستم معمولاً با مرز
+                    تیمی که مالک آن است یکی است. سیستم FC و سامانه‌ی PMS هر دو مایکروسرویس هستند و حتی ممکن است در یک
+                    خوشه‌ی Kubernetes اجرا شوند، اما چون دو تیم متفاوت مالک آن‌ها هستند، هر کدام را یک سیستم نرم‌افزاری
+                    جدا در نظر می‌گیریم.</p>
+                <p>برای مرتب کردن نمودار از <strong>گروه</strong> (Group) استفاده می‌کنیم. گروه یک کادر نقطه‌چین است که
+                    چند المان را بر اساس یک معیار دلخواه، مثلاً حوزه‌ی کسب‌وکار، کنار هم نشان می‌دهد. گروه‌ها جزو
+                    انتزاع‌های مدل <bdi>C4</bdi> نیستند و فقط به خوانایی نمودار کمک می‌کنند.</p>
+                <figure class="code">
+                    <div class="code-title" dir="ltr"><span>model/systems.dsl</span><button class="copy" type="button"
+                            title="کپی">کپی</button></div>
+                    <pre dir="ltr" class="lang-dsl"><code><span class="id">pms</span> = <span class="k">softwareSystem</span> <span class="s">&quot;Performance Management System&quot;</span> <span class="s">&quot;Records operator performance per task and shift, calculates fair scores, shows live stats, history, leaderboards and leagues, and feeds incentive calculation.&quot;</span> <span class="b">{</span>
+    <span class="k">tags</span> <span class="s">&quot;PMS Team&quot;</span> <span class="s">&quot;PMS System&quot;</span> <span class="s">&quot;New System&quot;</span>
+    <span class="k">properties</span> <span class="b">{</span>
+        <span class="s">&quot;Owner&quot;</span> <span class="s">&quot;PMS team&quot;</span>
+        <span class="s">&quot;Repository&quot;</span> <span class="s">&quot;pms (single repository, Java 21 + Spring Boot 3)&quot;</span>
+    <span class="b">}</span>
+
+    <span class="c">// Containers and components of PMS live in their own file.</span>
+    <span class="d">!include</span> <span class="id">pms.dsl</span>
+<span class="b">}</span></code></pre>
+                </figure>
+                <figure class="code">
+                    <div class="code-title" dir="ltr"><span>model/systems.dsl</span><button class="copy" type="button"
+                            title="کپی">کپی</button></div>
+                    <pre dir="ltr" class="lang-dsl"><code><span class="id">hr</span> = <span class="k">softwareSystem</span> <span class="s">&quot;Rahkaran HR &amp; Attendance&quot;</span> <span class="s">&quot;ERP used by HR: employees, contract type (flex or full-time), personnel code, organisational e-mail, shifts, check-in/check-out, leave and absences.&quot;</span> <span class="b">{</span>
+    <span class="k">tags</span> <span class="s">&quot;External System&quot;</span> <span class="s">&quot;HR System&quot;</span> <span class="s">&quot;Existing System&quot;</span>
+    <span class="k">properties</span> <span class="b">{</span>
+        <span class="s">&quot;Owner&quot;</span> <span class="s">&quot;HRIS team&quot;</span>
+        <span class="s">&quot;Data freshness&quot;</span> <span class="s">&quot;Previous day is complete by 06:00&quot;</span>
+    <span class="b">}</span>
+<span class="b">}</span>
+
+<span class="id">inshift</span> = <span class="k">softwareSystem</span> <span class="s">&quot;Inshift Workforce Platform&quot;</span> <span class="s">&quot;Shift and payroll platform. Its wage engine turns performance inputs into incentive amounts and pays them on the payout calendar.&quot;</span> <span class="b">{</span>
+    <span class="k">tags</span> <span class="s">&quot;External System&quot;</span> <span class="s">&quot;Payroll System&quot;</span> <span class="s">&quot;Existing System&quot;</span> <span class="s">&quot;Incentive&quot;</span>
+    <span class="k">properties</span> <span class="b">{</span>
+        <span class="s">&quot;Owner&quot;</span> <span class="s">&quot;Inshift team&quot;</span>
+    <span class="b">}</span>
+<span class="b">}</span></code></pre>
+                </figure>
+                <p>در این قطعه چند نکته‌ی دیگر هم دیده می‌شود. با بخش <code>properties</code> اطلاعاتی مانند مالک سیستم
+                    را به المان اضافه کرده‌ایم. این اطلاعات در نمودار دیده نمی‌شوند، اما در ابزار Structurizr با کلیک
+                    روی
+                    المان قابل مشاهده‌اند. برچسب‌هایی مانند <code>External System</code> و <code>Existing System</code>
+                    هم بعداً برای رنگ‌آمیزی و فیلتر کردن به کار می‌روند. کانتینرهای هر سیستم با دستور
+                    <code>!include</code> از فایل جداگانه‌ای خوانده می‌شوند.
+                </p>
+
+                <h2 id="s4">مرحله‌ی ۳: تعریف ارتباط‌ها</h2>
+                <p>در پایان ارتباط‌های سطح سیستم را تعریف می‌کنیم. هر ارتباط یک‌طرفه است و توضیح آن باید طوری نوشته شود
+                    که از مبدأ به مقصد خوانده شود، مثلاً «Warehouse Operator ... Performs warehouse tasks with handheld
+                    scanners in ... FC». اگر داده در دو جهت جریان دارد و هر جهت معنای جداگانه‌ای دارد، دو ارتباط جدا
+                    می‌نویسیم، همان کاری که برای ارتباط PMS و FC کرده‌ایم.</p>
+                <figure class="code">
+                    <div class="code-title" dir="ltr"><span>model/relationships-systems.dsl</span><button class="copy"
+                            type="button" title="کپی">کپی</button></div>
+                    <pre dir="ltr"
+                        class="lang-dsl"><code><span class="c">// People and PMS</span>
+<span class="id">operator</span> <span class="a">-&gt;</span> <span class="id">pms</span> <span class="s">&quot;Views live stats, performance history, shift records and league standing in&quot;</span>
+<span class="id">supervisor</span> <span class="a">-&gt;</span> <span class="id">pms</span> <span class="s">&quot;Registers other work and follows team performance in&quot;</span>
+<span class="id">agent</span> <span class="a">-&gt;</span> <span class="id">pms</span> <span class="s">&quot;Registers other work for operators in&quot;</span>
+<span class="id">manager</span> <span class="a">-&gt;</span> <span class="id">pms</span> <span class="s">&quot;Approves other work and monitors team performance in&quot;</span>
+<span class="id">planner</span> <span class="a">-&gt;</span> <span class="id">pms</span> <span class="s">&quot;Reviews monthly performance and incentive results in&quot;</span>
+
+<span class="c">// People and other systems</span>
+<span class="id">operator</span> <span class="a">-&gt;</span> <span class="id">fc</span> <span class="s">&quot;Performs warehouse tasks with handheld scanners in&quot;</span>
+<span class="id">supervisor</span> <span class="a">-&gt;</span> <span class="id">fc</span> <span class="s">&quot;Sets minimum KPI targets per task in&quot;</span>
+<span class="id">manager</span> <span class="a">-&gt;</span> <span class="id">fc</span> <span class="s">&quot;Configures scoring parameters and the other-work catalogue in&quot;</span>
+<span class="id">planner</span> <span class="a">-&gt;</span> <span class="id">inshift</span> <span class="s">&quot;Configures incentive formulas, budget and payout calendar in&quot;</span> <span class="b">{</span>
+    <span class="k">tags</span> <span class="s">&quot;Incentive&quot;</span>
+<span class="b">}</span>
+
+<span class="c">// PMS and FC: activity events (asynchronous) and configuration (synchronous)</span>
+<span class="id">pms</span> <span class="a">-&gt;</span> <span class="id">fc</span> <span class="s">&quot;Consumes operator activity events and reads KPI configuration from&quot;</span> <span class="s">&quot;Kafka, JSON/HTTPS&quot;</span>
+<span class="id">fc</span> <span class="a">-&gt;</span> <span class="id">pms</span> <span class="s">&quot;Shows the live performance widget with data from&quot;</span> <span class="s">&quot;JSON/HTTPS, SSE&quot;</span>
+
+<span class="c">// PMS and the people &amp; payroll systems</span>
+<span class="id">pms</span> <span class="a">-&gt;</span> <span class="id">hr</span> <span class="s">&quot;Reads employees, shifts and attendance from&quot;</span> <span class="s">&quot;SQL (read-only views)&quot;</span>
+<span class="id">pms</span> <span class="a">-&gt;</span> <span class="id">inshift</span> <span class="s">&quot;Sends monthly performance inputs and payout triggers to&quot;</span> <span class="s">&quot;JSON/HTTPS&quot;</span> <span class="b">{</span>
+    <span class="k">tags</span> <span class="s">&quot;Incentive&quot;</span>
+<span class="b">}</span>
+<span class="id">inshift</span> <span class="a">-&gt;</span> <span class="id">pms</span> <span class="s">&quot;Pulls flex staff performance and returns calculated incentives to&quot;</span> <span class="s">&quot;JSON/HTTPS&quot;</span> <span class="b">{</span>
+    <span class="k">tags</span> <span class="s">&quot;Incentive&quot;</span>
+<span class="b">}</span>
+<span class="id">inshift</span> <span class="a">-&gt;</span> <span class="id">hr</span> <span class="s">&quot;Reads employees and contract types from&quot;</span> <span class="s">&quot;SQL (read-only views)&quot;</span>
+
+<span class="c">// Single sign-on</span>
+<span class="id">pms</span> <span class="a">-&gt;</span> <span class="id">idp</span> <span class="s">&quot;Authenticates users with&quot;</span> <span class="s">&quot;OpenID Connect&quot;</span>
+<span class="id">fc</span> <span class="a">-&gt;</span> <span class="id">idp</span> <span class="s">&quot;Authenticates users with&quot;</span> <span class="s">&quot;OpenID Connect&quot;</span></code></pre>
+                </figure>
+                <p>شاید این پرسش پیش بیاید که چرا توضیح ارتباط‌ها این‌قدر طولانی است و چرا مثلاً فقط ننوشته‌ایم
+                    <code>Uses</code>. پاسخ این است که مدل <bdi>C4</bdi> صریحاً توصیه می‌کند برچسب ارتباط‌ها مشخص باشند
+                    و از برچسب‌های یک‌کلمه‌ای پرهیز شود. برچسب «Uses» به خواننده نمی‌گوید داده در کدام جهت حرکت می‌کند و
+                    هدف ارتباط چیست.
+                </p>
+
+                <h2 id="s5">مرحله‌ی ۴: تعریف نما</h2>
+                <p>اکنون نمای چشم‌انداز را تعریف می‌کنیم. دستور <code>include *</code> همه‌ی افراد و سیستم‌های مدل را به
+                    نما اضافه می‌کند. عنوان نما را طوری می‌نویسیم که نوع و دامنه‌ی نمودار در آن مشخص باشد، چون یکی از
+                    توصیه‌های نشانه‌گذاری مدل <bdi>C4</bdi> همین است.</p>
+                <figure class="code">
+                    <div class="code-title" dir="ltr"><span>views/landscape.dsl</span><button class="copy" type="button"
+                            title="کپی">کپی</button></div>
+                    <pre dir="ltr" class="lang-dsl"><code><span class="k">systemLandscape</span> <span class="s">&quot;landscape&quot;</span> <span class="s">&quot;People and software systems involved in measuring and rewarding warehouse performance.&quot;</span> <span class="b">{</span>
+    <span class="k">title</span> <span class="s">&quot;[System Landscape] Fulfillment operations&quot;</span>
+    <span class="k">include</span> *
+<span class="b">}</span></code></pre>
+                </figure>
+                <p>نمودار نهایی در زیر آمده است. برای دیدن جزئیات روی نمودار کلیک کنید. دکمه‌ی «نمایش راهنمای نمودار» هم
+                    معنای رنگ‌ها و شکل‌ها را نشان می‌دهد.</p>
+                <figure class="diagram" id="fig-landscape">
+                    <div class="diagram-frame" data-full="diagrams/landscape.svg" title="برای بزرگ‌نمایی کلیک کنید"><img
+                            src="diagrams/landscape.svg" alt="landscape" loading="lazy"></div>
+                    <figcaption>نمودار چشم‌انداز سیستم‌ها: افراد و سیستم‌هایی که در سنجش و پاداش‌دهی عملکرد انبار نقش
+                        دارند.</figcaption>
+                    <div class="diagram-tools">
+                        <button type="button" class="btn" data-zoom="diagrams/landscape.svg">بزرگ‌نمایی</button>
+                        <button type="button" class="btn ghost" data-key="diagrams/landscape-key.svg">نمایش راهنمای
+                            نمودار</button>
+                        <a class="btn ghost" href="diagrams/landscape.svg" download>دانلود SVG</a>
+                        <a class="btn ghost" href="diagrams/landscape.png" download>دانلود PNG</a>
+                        <span class="view-key" dir="ltr">view: landscape</span>
+                    </div>
+                </figure>
+                <p>با یک نگاه به این نمودار می‌توان فهمید که سامانه‌ی مدیریت عملکرد در مرکز این حوزه قرار دارد و به
+                    همه‌ی سیستم‌های دیگر وابسته است. همچنین دیده می‌شود که برنامه‌ریزان مستقیماً با Inshift کار می‌کنند
+                    و سرپرستان و مدیران بخشی از کار خود را در FC انجام می‌دهند. این اطلاعات با تنها یک نگاه به
+                    بیرونی‌ترین
+                    لایه به دست می‌آیند.</p>
+
+            </article>
+            <nav class="pager"><a class="prev" href="structurizr.html"><small>درس قبلی</small>آشنایی با Structurizr
+                    DSL</a><a class="next" href="context.html"><small>درس بعدی</small>System Context</a></nav>
+        </main>
+    </div>
+    <div class="lightbox" id="lightbox" hidden>
+        <div class="lb-bar">
+            <button type="button" data-act="in" title="بزرگ‌تر">+</button>
+            <button type="button" data-act="out" title="کوچک‌تر">−</button>
+            <button type="button" data-act="fit" title="اندازه‌ی صفحه">اندازه‌ی صفحه</button>
+            <a data-act="open" target="_blank">باز کردن در tab جدید</a>
+            <button type="button" data-act="close" title="بستن">بستن ✕</button>
+        </div>
+        <div class="lb-stage"><img alt=""></div>
+        <p class="lb-hint">برای بزرگ‌نمایی از چرخ ماوس و برای جابه‌جایی از کشیدن استفاده کنید.</p>
+    </div>
+    <script src="assets/js/site.js"></script>
+</body>
+
+</html>
