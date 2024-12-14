@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>راهنمای به‌کارگیری C4 Model</title>
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script defer src="assets/js/downloads.js"></script>
+  <script defer src="assets/js/diagrams.js"></script>
+  <script defer src="assets/js/site.js"></script>
+</head>
+
+<body>
+  <a class="skip" href="#main">رفتن به متن درس</a>
+  <header class="topbar">
+    <a class="brand" href="#/index" aria-label="صفحه‌ی آغاز دوره، راهنمای به‌کارگیری C4 Model"><img
+        src="assets/img/logo.svg" alt="" width="34" height="34"><span>راهنمای به‌کارگیری <bdi>C4 Model</bdi></span></a>
+    <span class="brand-sub">طراحی سامانه مدیریت عملکرد و بهره‌گیری از <bdi>Structurizr DSL</bdi></span>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="lesson-nav"><i class="menu-icon"
+        aria-hidden="true"></i>فهرست درس‌ها</button>
+    <a class="toc-shortcut" hidden>در این درس</a>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <nav id="lesson-nav" aria-labelledby="nav-title">
+        <div class="nav-head">
+          <h2 id="nav-title">فهرست درس‌ها</h2><button class="menu-close" aria-label="بستن فهرست درس‌ها">×</button>
+        </div>
+
+        <h3>مقدمه</h3>
+        <ol>
+          <li><a href="#/index"><span class="num">۰</span>شروع</a></li>
+          <li><a href="#/c4-basics"><span class="num">۱</span>مدل C4 چیست؟</a></li>
+          <li><a href="#/case-study"><span class="num">۲</span>مطالعه‌ی موردی</a></li>
+          <li><a href="#/structurizr"><span class="num">۳</span>آشنایی با Structurizr DSL</a></li>
+        </ol>
+        <h3>نمودارها</h3>
+        <ol>
+          <li><a href="#/landscape"><span class="num">۴</span>چشم‌انداز سیستم‌ها</a></li>
+          <li><a href="#/context"><span class="num">۵</span>System Context</a></li>
+          <li><a href="#/container"><span class="num">۶</span>کانتینر</a></li>
+          <li><a href="#/component"><span class="num">۷</span>کامپوننت</a></li>
+          <li><a href="#/code"><span class="num">۸</span>کد</a></li>
+          <li><a href="#/dynamic"><span class="num">۹</span>Dynamic</a></li>
+          <li><a href="#/deployment"><span class="num">۱۰</span>استقرار</a></li>
+        </ol>
+        <h3>ابزار و روش</h3>
+        <ol>
+          <li><a href="#/notation"><span class="num">۱۱</span>رنگ، شکل و راهنما</a></li>
+          <li><a href="#/organizing"><span class="num">۱۲</span>سازمان‌دهی و ایمپورت DSL</a></li>
+          <li><a href="#/adr"><span class="num">۱۳</span>تصمیم‌های معماری (ADR)</a></li>
+        </ol>
+        <h3>جمع‌بندی</h3>
+        <ol>
+          <li><a href="#/explorer"><span class="num">۱۴</span>نقشه‌ی کامل معماری</a></li>
+          <li><a href="#/checklist"><span class="num">۱۵</span>چک‌لیست و واژه‌نامه</a></li>
+          <li><a href="#/source"><span class="num">۱۶</span>فایل‌های workspace</a></li>
+        </ol>
+      </nav>
+    </aside>
+    <div class="reader">
+      <main class="content" id="main" tabindex="-1"></main>
+      <footer><a href="#/index">صفحه‌ی آغاز دوره</a><a class="to-top">بازگشت به بالای درس ↑</a></footer>
+    </div>
+  </div>
+  <dialog class="drawer" aria-labelledby="nav-title"></dialog>
+  <dialog class="lightbox" aria-label="بزرگ‌نمایی نمودار">
+    <div class="lb-bar">
+      <button data-act="in" aria-label="بزرگ‌تر">+</button>
+      <button data-act="out" aria-label="کوچک‌تر">−</button>
+      <button data-act="fit">اندازه‌ی صفحه</button>
+      <a data-act="open" target="_blank" rel="noopener">باز کردن در tab جدید</a>
+      <button data-act="close" autofocus>بستن ✕</button>
+    </div>
+    <div class="lb-stage" tabindex="0" aria-label="جابه‌جایی نمودار با کلیدهای جهت‌نما"><img alt="" draggable="false">
+    </div>
+    <p class="lb-hint">برای زوم scroll و برای جابجایی drag کنید.</p>
+  </dialog>
+  <p class="sr-only" role="status" id="feedback"></p>
+  <!-- COURSE_TEMPLATES -->
+</body>
+
+</html>

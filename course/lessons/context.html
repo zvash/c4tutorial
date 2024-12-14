@@ -1,0 +1,132 @@
+<main class="content">
+      <p class="kicker">نمودارها · درس ۵</p>
+      <h1>نمودار System Context</h1>
+      <nav class="toc">
+        <h4>در این درس</h4>
+        <ol>
+          <li><a href="#s1">تعریف نمودار System Context</a></li>
+          <li><a href="#s2">ساخت نما از مدل موجود</a></li>
+          <li><a href="#s3">نماهای فیلترشده</a></li>
+          <li><a href="#s4">اشتباه‌های رایج</a></li>
+        </ol>
+      </nav>
+      <article class="lesson">
+        <p>در درس قبل همه‌ی سیستم‌های حوزه‌ی عملیات را دیدیم. اکنون روی سامانه‌ی مدیریت عملکرد تمرکز می‌کنیم و فقط افراد
+          و سیستم‌هایی را نشان می‌دهیم که مستقیماً با آن ارتباط دارند. این نمودار مهم‌ترین نمودار هر سیستم است و معمولاً
+          اولین نموداری است که به یک عضو تازه‌وارد تیم نشان داده می‌شود.</p>
+
+        <h2 id="s1">تعریف نمودار System Context</h2>
+        <p>به نموداری که یک سیستم نرم‌افزاری را در مرکز و افراد و سیستم‌های نرم‌افزاری دیگری را که مستقیماً با آن در
+          ارتباط‌اند در اطرافش نشان می‌دهد، <strong>نمودار System Context</strong> گفته می‌شود.
+          دامنه‌ی این نمودار یک سیستم نرم‌افزاری است. المان اصلی آن خود سیستم است و المان‌های پشتیبان آن افراد و
+          سیستم‌های
+          بیرونی هستند که معمولاً بیرون از مرز سیستم قرار دارند و تیم ما مالک یا کنترل‌کننده‌ی آن‌ها نیست.</p>
+        <p>در این نمودار جزئیات فنی، مانند زبان برنامه‌نویسی یا تعداد سرورها، اهمیتی ندارند. پرسش‌هایی که این نمودار به
+          آن‌ها پاسخ می‌دهد این است که سیستم چه کاری انجام می‌دهد، چه کسانی از آن استفاده می‌کنند و به چه چیزهایی وابسته
+          است. به همین دلیل مخاطب این نمودار همه‌ی افراد فنی و غیرفنی هستند و مدل <bdi>C4</bdi> کشیدن آن را برای همه‌ی
+          تیم‌ها توصیه می‌کند.</p>
+
+        <h2 id="s2">ساخت نما از مدل موجود</h2>
+        <p>برای ساختن این نمودار به المان یا ارتباط تازه‌ای نیاز نداریم. همه‌ی آن‌ها را در درس قبل تعریف کرده‌ایم و
+          اکنون
+          فقط یک نمای جدید از همان مدل می‌سازیم. این همان مزیتی است که در درس <a href="structurizr.html">آشنایی با
+            Structurizr DSL</a> به آن اشاره کردیم.</p>
+        <figure class="code">
+          <div class="code-title" dir="ltr"><span>views/context.dsl</span><button class="copy" type="button"
+              title="کپی">کپی</button></div>
+          <pre dir="ltr" class="lang-dsl"><code><span class="k">systemContext</span> <span class="id">pms</span> <span class="s">&quot;pms-context-all&quot;</span> <span class="s">&quot;The Performance Management System and the people and systems it interacts with directly.&quot;</span> <span class="b">{</span>
+    <span class="k">title</span> <span class="s">&quot;[System Context] Performance Management System&quot;</span>
+    <span class="k">include</span> *
+    <span class="c">// Keep the focus on PMS: hide relationships between the surrounding elements</span>
+    <span class="k">exclude</span> <span class="s">&quot;operator -&gt; fc&quot;</span>
+    <span class="k">exclude</span> <span class="s">&quot;supervisor -&gt; fc&quot;</span>
+    <span class="k">exclude</span> <span class="s">&quot;manager -&gt; fc&quot;</span>
+    <span class="k">exclude</span> <span class="s">&quot;planner -&gt; inshift&quot;</span>
+    <span class="k">exclude</span> <span class="s">&quot;inshift -&gt; hr&quot;</span>
+    <span class="k">exclude</span> <span class="s">&quot;fc -&gt; idp&quot;</span>
+<span class="b">}</span></code></pre>
+        </figure>
+        <p>در این نما دستور <code>include *</code> سامانه‌ی PMS و همه‌ی افراد و سیستم‌هایی را که مستقیماً به آن وصل‌اند
+          اضافه می‌کند. Structurizr به طور پیش‌فرض ارتباط‌های میان این المانها را هم نشان می‌دهد، حتی اگر به سیستم مرکزی
+          مربوط نباشند. برای نمونه ارتباط Inshift با راهکاران یا ارتباط اپراتور با FC هم در نمودار ظاهر می‌شوند. برای
+          این‌که تمرکز نمودار روی PMS بماند، این ارتباط‌ها را با دستور <code>exclude</code> حذف کرده‌ایم.</p>
+        <p>نام این نما را <code>pms-context-all</code> گذاشته‌ایم و دو نمای فیلترشده از آن ساخته‌ایم. دلیل این کار را در
+          بخش بعد توضیح می‌دهیم. نمودار نهایی در زیر آمده است.</p>
+        <figure class="diagram" id="fig-pms-context">
+          <div class="diagram-frame" data-full="diagrams/pms-context.svg" title="برای بزرگ‌نمایی کلیک کنید"><img
+              src="diagrams/pms-context.svg" alt="pms-context" loading="lazy"></div>
+          <figcaption>نمودار زمینه‌ی سامانه‌ی مدیریت عملکرد: پنج نقش کاربری و چهار سیستم بیرونی.</figcaption>
+          <div class="diagram-tools">
+            <button type="button" class="btn" data-zoom="diagrams/pms-context.svg">بزرگ‌نمایی</button>
+            <button type="button" class="btn ghost" data-key="diagrams/pms-context-key.svg">نمایش راهنمای
+              نمودار</button>
+            <a class="btn ghost" href="diagrams/pms-context.svg" download>دانلود SVG</a>
+            <a class="btn ghost" href="diagrams/pms-context.png" download>دانلود PNG</a>
+            <span class="view-key" dir="ltr">view: pms-context</span>
+          </div>
+        </figure>
+        <p>این نمودار چند واقعیت مهم را نشان می‌دهد. PMS داده‌ی فعالیت را از FC می‌گیرد و FC هم برای نمایش ویجت لحظه‌ای
+          از PMS داده می‌خواند، پس این دو سیستم وابستگی دوطرفه دارند. همچنین PMS برای حضور و غیاب به راهکاران و برای
+          پاداش به Inshift وابسته است. هر کدام از این وابستگی‌ها در واقع نشان‌دهنده یک ریسک یا یک موضوع نیازمند به
+          هماهنگی بین‌تیمی است که اکنون روی
+          نمودار Visible می‌شود.</p>
+
+        <h2 id="s3">نماهای فیلترشده</h2>
+        <p>به نمایی که از یک نمای دیگر ساخته می‌شود و فقط المانها و ارتباط‌هایی را نشان می‌دهد که برچسب مشخصی دارند (یا
+          ندارند)، <strong>نمای فیلترشده</strong> (Filtered View) گفته می‌شود. نماهای فیلترشده برای نشان دادن نسخه‌های
+          مختلف یک نمودار، مثلاً وضعیت فعلی و وضعیت آینده، بسیار مفیدند.</p>
+        <p>در مطالعه‌ی موردی ما، محاسبه‌ی پاداش به پروژه‌ی دیگری در تیم Inshift وابسته است و در نسخه‌ی اول سامانه وجود
+          ندارد. برای نشان دادن این موضوع، به سیستم Inshift و به همه‌ی ارتباط‌های مربوط به پاداش برچسب
+          <code>Incentive</code> داده‌ایم و نمای نسخه‌ی اول را با حذف این برچسب ساخته‌ایم.
+        </p>
+        <figure class="code">
+          <div class="code-title" dir="ltr"><span>views/context.dsl</span><button class="copy" type="button"
+              title="کپی">کپی</button></div>
+          <pre dir="ltr" class="lang-dsl"><code><span class="c">// A filtered view reuses another view and keeps or removes elements/relationships by tag.</span>
+<span class="c">// The view used as the base of a filtered view is hidden in the Structurizr UI, so both</span>
+<span class="c">// published variants are filtered views of &quot;pms-context-all&quot;.</span>
+
+<span class="c">// Everything: every element and relationship has the &quot;Element&quot; or &quot;Relationship&quot; tag</span>
+<span class="k">filtered</span> <span class="s">&quot;pms-context-all&quot;</span> <span class="k">include</span> <span class="s">&quot;Element,Relationship&quot;</span> <span class="s">&quot;pms-context&quot;</span> <span class="s">&quot;The Performance Management System and the people and systems it interacts with directly.&quot;</span> <span class="b">{</span>
+    <span class="k">title</span> <span class="s">&quot;[System Context] Performance Management System&quot;</span>
+<span class="b">}</span>
+
+<span class="c">// First release: before incentive calculation is delegated to Inshift</span>
+<span class="k">filtered</span> <span class="s">&quot;pms-context-all&quot;</span> <span class="k">exclude</span> <span class="s">&quot;Incentive&quot;</span> <span class="s">&quot;pms-context-mvp&quot;</span> <span class="s">&quot;First release: incentive related elements and relationships are filtered out.&quot;</span> <span class="b">{</span>
+    <span class="k">title</span> <span class="s">&quot;[System Context] Performance Management System - first release&quot;</span>
+<span class="b">}</span></code></pre>
+        </figure>
+        <p>در Structurizr، نمایی که پایه‌ی یک نمای فیلترشده باشد در فهرست نماها پنهان می‌شود. به همین دلیل نمای کامل را
+          هم به صورت یک نمای فیلترشده با برچسب‌های <code>Element</code> و <code>Relationship</code> ساخته‌ایم. همه‌ی
+          المانها برچسب <code>Element</code> و همه‌ی ارتباط‌ها برچسب <code>Relationship</code> دارند، پس این فیلتر چیزی
+          را حذف نمی‌کند. نمودار زیر نسخه‌ی اول سامانه را نشان می‌دهد.</p>
+        <figure class="diagram" id="fig-pms-context-mvp">
+          <div class="diagram-frame" data-full="diagrams/pms-context-mvp.svg" title="برای بزرگ‌نمایی کلیک کنید"><img
+              src="diagrams/pms-context-mvp.svg" alt="pms-context-mvp" loading="lazy"></div>
+          <figcaption>نسخه‌ی اول: سیستم Inshift و ارتباط‌های مربوط به پاداش با فیلتر حذف شده‌اند.</figcaption>
+          <div class="diagram-tools">
+            <button type="button" class="btn" data-zoom="diagrams/pms-context-mvp.svg">بزرگ‌نمایی</button>
+            <button type="button" class="btn ghost" data-key="diagrams/pms-context-mvp-key.svg">نمایش راهنمای
+              نمودار</button>
+            <a class="btn ghost" href="diagrams/pms-context-mvp.svg" download>دانلود SVG</a>
+            <a class="btn ghost" href="diagrams/pms-context-mvp.png" download>دانلود PNG</a>
+            <span class="view-key" dir="ltr">view: pms-context-mvp</span>
+          </div>
+        </figure>
+
+        <h2 id="s4">اشتباه‌های رایج</h2>
+        <p>در نمودار زمینه چند اشتباه بسیار رایج است. اشتباه اول این است که اجزای داخلی سیستم، مانند پایگاه داده یا صف
+          پیام، در این نمودار کشیده شوند. این اجزا جزو سطح کانتینر هستند و در درس بعد به آن‌ها می‌پردازیم. اشتباه دوم
+          این است که زیرساخت‌هایی مانند Kafka یا Kubernetes به عنوان سیستم نرم‌افزاری کشیده شوند. این‌ها ابزار
+          پیاده‌سازی هستند و جای آن‌ها در نمودار کانتینر یا استقرار است. اشتباه سوم هم استفاده از برچسب‌های مبهم برای
+          ارتباط‌هاست. در نمودار ما هر ارتباط هدف مشخصی دارد و فناوری آن هم در کروشه نوشته شده است.</p>
+        <div class="box info">
+          <h4>فناوری در نمودار زمینه</h4>
+          <p>نوشتن فناوری ارتباط‌ها در نمودار زمینه الزامی نیست. ما آن را نوشته‌ایم چون برای تیم‌های فنی مفید است، اما
+            اگر مخاطب اصلی نمودار مدیران غیرفنی باشند، می‌توان آن را حذف کرد.</p>
+        </div>
+
+      </article>
+      <nav class="pager"><a class="prev" href="landscape.html"><small>درس قبلی</small>چشم‌انداز سیستم‌ها</a><a
+          class="next" href="container.html"><small>درس بعدی</small>کانتینر</a></nav>
+    </main>
